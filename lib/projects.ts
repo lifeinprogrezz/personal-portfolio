@@ -36,6 +36,27 @@ export const projects: Project[] = [
     hasFullCaseStudy: false,
   },
   {
+    id: "slop-or-real",
+    title: "Slop or real?",
+    location: "BUILDER",
+    year: "2026",
+    productType: "Open-Source AI Tool",
+    description: "I gave a team of AI agents one month to find an edge in DeFi. They checked 13.4 million positions, and I funded nothing. I turned the results into a free, open-source tool that tells AI agents how similar money ideas did when tested.",
+    brandColor: "#F04E3E",
+    logo: "/images/slop-or-real-logo.png",
+    gallery: [
+      "/images/slop-or-real-main.png",
+      "/images/slop-or-real-count.png"
+    ],
+    caseStudyBlurb: "I gave a team of AI agents one month to find an edge in DeFi. They checked 13.4 million positions, and I funded nothing. I turned the results into a free, open-source tool that tells AI agents how similar money ideas did when tested.",
+    caseStudyStats: [
+      { value: "13.4M", label: "Positions Checked" },
+      { value: "32", label: "Days of Research" },
+      { value: "0", label: "Strategies Funded" },
+    ],
+    caseStudySlug: "slop-or-real",
+  },
+  {
     id: "gliquid",
     title: "Gliquid",
     location: "FOUNDER",
