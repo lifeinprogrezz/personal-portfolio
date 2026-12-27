@@ -115,8 +115,8 @@ export const translations = {
       es: "Lo que empez\u00F3 como una app social para consumidores enfrent\u00F3 una dura realidad: el modelo simplemente no era sostenible. Escuchando al mercado, ejecutamos un pivote completo de una app B2C de alta fricci\u00F3n a una infraestructura de IA B2B. Al construir un sistema de soporte automatizado para comunidades blockchain de nicho, transformamos una plataforma en dificultades en un producto de IA B2B.",
     },
     "baile-das-piranhas": {
-      en: "I produced this 9-track album with Brabo Dinovo. It mixes Atlanta Plugg, Northern California rap, and Brazilian culture. I ran the studio sessions with artists such as Kaydy Cain, did the mix, and planned the release with the label Honey Money.",
-      es: "Produje este \u00E1lbum de 9 canciones con Brabo Dinovo. Mezcla el Plugg de Atlanta, el rap del norte de California y la cultura brasile\u00F1a. Llev\u00E9 las sesiones de estudio con artistas como Kaydy Cain, hice la mezcla y planifiqu\u00E9 el lanzamiento con el sello Honey Money.",
+      en: "I produced this 9-track album with Brabo Dinovo. It mixes Atlanta Plugg, Northern California rap, and Brazilian culture. I ran the studio sessions with artists such as Kaydy Cain and MDA, took it to the final master, and planned the release with the label Honey Money.",
+      es: "Produje este \u00E1lbum de 9 canciones con Brabo Dinovo. Mezcla el Plugg de Atlanta, el rap del norte de California y la cultura brasile\u00F1a. Llev\u00E9 las sesiones de estudio con artistas como Kaydy Cain y MDA, lo llev\u00E9 hasta el master final y planifiqu\u00E9 el lanzamiento con el sello Honey Money.",
     },
     "equilibre-finance": {
       en: "Born from the ashes of an ecosystem hack, we built an exchange designed to solve the industry's biggest flaw: mercenary capital. By securing powerful B2B partnerships before we even launched the app, we solved the cold start problem and became the #1 exchange on KAVA.",
