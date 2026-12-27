@@ -49,10 +49,10 @@ export const projects: Project[] = [
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/2Dise%C3%B1o%20sin%20t%C3%ADtulo%20%281%29-kWJeJR9G23KCdkst3Q5gb8Mj071KBC.mp4",
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/3Dise%C3%B1o%20sin%20t%C3%ADtulo%20%285%29-AJV5B4D3xzkOA27BdZTCYeGaPEbWAK.mp4"
     ],
-    caseStudyBlurb: "In a highly technical market, we realized that users will always pay a premium for convenience. Gliquid was built entirely on speed and user experience. By automating the most frustrating parts of trading into a seamless interface, we proved that prioritizing frictionless, intuitive design is the ultimate revenue driver.",
+    caseStudyBlurb: "In a highly technical market, we bet on speed and simplicity. Gliquid automated the most frustrating parts of trading in one clear interface and returned around 90% of its fees to users. It grew organically to 5,000 users and $375M in trading volume in six months.",
     caseStudyStats: [
-      { value: "$375M+", label: "Transaction Volume" },
-      { value: "$600k+", label: "Fees Generated" },
+      { value: "$375M", label: "Transaction Volume" },
+      { value: "~$600k", label: "Fees Generated" },
       { value: "5,000+", label: "Unique Wallets" },
     ],
     caseStudySlug: "gliquid",
@@ -75,11 +75,11 @@ export const projects: Project[] = [
       "/images/tierra-laptop-2.png",
       "/images/tierra-laptop-3.png"
     ],
-    caseStudyBlurb: "What started as a consumer social app faced a hard reality: the model simply wasn't sustainable. Listening to the market, we executed a complete pivot from a high-friction B2C app into a B2B AI infrastructure. By building an automated support system for niche blockchain communities, we turned a struggling platform into a grant-winning AI protocol.",
+    caseStudyBlurb: "What started as a consumer social app faced a hard reality: the model simply wasn't sustainable. Listening to the market, we executed a complete pivot from a high-friction B2C app into a B2B AI infrastructure. By building an automated support system for niche blockchain communities, we turned a struggling platform into a B2B AI product.",
     caseStudyStats: [
-      { value: "$150k+", label: "AI Grant (Berachain)" },
+      { value: "$150k", label: "Token Grant (Berachain)" },
       { value: "2,000+", label: "Community Members" },
-      { value: "$50k+", label: "Brand Sales" },
+      { value: "$50k", label: "Collectible Sales" },
     ],
     caseStudySlug: "tierra-labs",
   },
@@ -98,7 +98,7 @@ export const projects: Project[] = [
     ],
     caseStudyBlurb: "A flagship music project bridging the gap between Atlanta Plugg, Northern California rap, and Brazilian culture. Beyond sound design, this album was a masterclass in managing creative chaos. We navigated intense studio sessions with industry heavyweights to capture pure, authentic energy and build a completely unique sound experience.",
     caseStudyStats: [
-      { value: "60,000+", label: "Organic Streams" },
+      { value: "~200k", label: "Streams (Full Catalog)" },
       { value: "12", label: "Collaborating Artists" },
       { value: "2", label: "Live Shows" },
     ],
@@ -118,9 +118,9 @@ export const projects: Project[] = [
     ],
     caseStudyBlurb: "Born from the ashes of a ecosystem hack, we built an exchange designed to solve the industry's biggest flaw: mercenary capital. By securing powerful B2B partnerships before we even launched the app, we entirely bypassed the notorious cold start problem and built a highly sustainable, dominant liquidity engine.",
     caseStudyStats: [
-      { value: "$50M+", label: "TVL Secured" },
-      { value: "$330k", label: "Annual Revenue (2023)" },
-      { value: "$200k+", label: "KAVA Grant" },
+      { value: "~$50M", label: "Peak TVL" },
+      { value: "$330k", label: "Protocol Revenue" },
+      { value: "$200k", label: "KAVA Grant" },
     ],
     caseStudySlug: "equilibre-finance",
   },

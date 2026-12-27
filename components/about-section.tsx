@@ -27,8 +27,8 @@ const brandColors = {
 
 const stats = [
   { number: "$500M+", labelKey: "onChainVolume" as const },
-  { number: "$900K+", labelKey: "capitalSecured" as const },
-  { number: "$650K+", labelKey: "revenueGenerated" as const },
+  { number: "$900K", labelKey: "capitalSecured" as const },
+  { number: "$640K", labelKey: "revenueGenerated" as const },
 ]
 
 interface ApproachItem {
