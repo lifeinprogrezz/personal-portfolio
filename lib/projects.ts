@@ -116,7 +116,7 @@ export const projects: Project[] = [
     gallery: [
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/cursorful-video-1769447478333%20%28online-video-cutter.com%29-sVkQU6qlpNrvLNKLcgoFjrD6ee7PAx.mp4"
     ],
-    caseStudyBlurb: "Born from the ashes of a ecosystem hack, we built an exchange designed to solve the industry's biggest flaw: mercenary capital. By securing powerful B2B partnerships before we even launched the app, we entirely bypassed the notorious cold start problem and built a highly sustainable, dominant liquidity engine.",
+    caseStudyBlurb: "Born from the ashes of an ecosystem hack, we built an exchange designed to solve the industry's biggest flaw: mercenary capital. By securing powerful B2B partnerships before we even launched the app, we solved the cold start problem and became the #1 exchange on KAVA.",
     caseStudyStats: [
       { value: "~$50M", label: "Peak TVL" },
       { value: "$330k", label: "Protocol Revenue" },
