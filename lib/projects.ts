@@ -117,7 +117,7 @@ export const projects: Project[] = [
       "/images/baile-das-piranhas-main.jpg",
       "/images/baile-das-piranhas-back.jpg"
     ],
-    caseStudyBlurb: "A flagship music project bridging the gap between Atlanta Plugg, Northern California rap, and Brazilian culture. Beyond sound design, this album was a masterclass in managing creative chaos. We navigated intense studio sessions with industry heavyweights to capture pure, authentic energy and build a completely unique sound experience.",
+    caseStudyBlurb: "I produced this 9-track album with Brabo Dinovo. It mixes Atlanta Plugg, Northern California rap, and Brazilian culture. I ran the studio sessions with artists such as Kaydy Cain, did the mix, and planned the release with the label Honey Money.",
     caseStudyStats: [
       { value: "~200k", label: "Streams (Full Catalog)" },
       { value: "12", label: "Collaborating Artists" },

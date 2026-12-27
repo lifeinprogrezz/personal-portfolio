@@ -115,8 +115,8 @@ export const translations = {
       es: "Lo que empez\u00F3 como una app social para consumidores enfrent\u00F3 una dura realidad: el modelo simplemente no era sostenible. Escuchando al mercado, ejecutamos un pivote completo de una app B2C de alta fricci\u00F3n a una infraestructura de IA B2B. Al construir un sistema de soporte automatizado para comunidades blockchain de nicho, transformamos una plataforma en dificultades en un producto de IA B2B.",
     },
     "baile-das-piranhas": {
-      en: "A flagship music project bridging the gap between Atlanta Plugg, Northern California rap, and Brazilian culture. Beyond sound design, this album was a masterclass in managing creative chaos. We navigated intense studio sessions with industry heavyweights to capture pure, authentic energy and build a completely unique sound experience.",
-      es: "Un proyecto musical insignia que conecta el Plugg de Atlanta, el rap del norte de California y la cultura brasile\u00F1a. M\u00E1s all\u00E1 del dise\u00F1o sonoro, este \u00E1lbum fue una masterclass en gestionar el caos creativo. Navegamos sesiones de estudio intensas con pesos pesados de la industria para capturar energ\u00EDa pura y aut\u00E9ntica y construir una experiencia sonora completamente \u00FAnica.",
+      en: "I produced this 9-track album with Brabo Dinovo. It mixes Atlanta Plugg, Northern California rap, and Brazilian culture. I ran the studio sessions with artists such as Kaydy Cain, did the mix, and planned the release with the label Honey Money.",
+      es: "Produje este \u00E1lbum de 9 canciones con Brabo Dinovo. Mezcla el Plugg de Atlanta, el rap del norte de California y la cultura brasile\u00F1a. Llev\u00E9 las sesiones de estudio con artistas como Kaydy Cain, hice la mezcla y planifiqu\u00E9 el lanzamiento con el sello Honey Money.",
     },
     "equilibre-finance": {
       en: "Born from the ashes of an ecosystem hack, we built an exchange designed to solve the industry's biggest flaw: mercenary capital. By securing powerful B2B partnerships before we even launched the app, we solved the cold start problem and became the #1 exchange on KAVA.",
