@@ -6,8 +6,8 @@ import { useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
 
 interface HeaderProps {
-  activeTab: "projects" | "about"
-  onTabChange: (tab: "projects" | "about") => void
+  activeTab: "experience" | "projects" | "about"
+  onTabChange: (tab: "experience" | "projects" | "about") => void
 }
 
 export function Header({ activeTab, onTabChange }: HeaderProps) {
@@ -33,7 +33,7 @@ export function Header({ activeTab, onTabChange }: HeaderProps) {
     return () => { document.body.style.overflow = "" }
   }, [menuOpen])
 
-  const handleTabChange = (tab: "projects" | "about") => {
+  const handleTabChange = (tab: "experience" | "projects" | "about") => {
     onTabChange(tab)
     setMenuOpen(false)
     window.scrollTo({ top: 0, behavior: "instant" })
@@ -52,6 +52,24 @@ export function Header({ activeTab, onTabChange }: HeaderProps) {
 
         {/* Navigation - centered */}
         <nav className="flex items-center gap-8">
+          <button
+            type="button"
+            onClick={() => handleTabChange("experience")}
+            className={`relative text-xs tracking-wider transition-colors cursor-pointer pb-1 ${
+              activeTab === "experience"
+                ? "text-foreground"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {translations.nav.experience[language]}
+            {activeTab === "experience" && (
+              <motion.div
+                layoutId="tab-indicator"
+                className="absolute bottom-0 left-0 right-0 h-px bg-foreground"
+                transition={{ type: "spring", stiffness: 350, damping: 30 }}
+              />
+            )}
+          </button>
           <button
             type="button"
             onClick={() => handleTabChange("projects")}
@@ -216,6 +234,17 @@ export function Header({ activeTab, onTabChange }: HeaderProps) {
           >
             <nav className="flex flex-col px-6 pt-4 pb-6 gap-1">
               {/* Navigation tabs */}
+              <button
+                type="button"
+                onClick={() => handleTabChange("experience")}
+                className={`text-left py-3 text-sm tracking-wider transition-colors cursor-pointer ${
+                  activeTab === "experience"
+                    ? "text-foreground"
+                    : "text-muted-foreground"
+                }`}
+              >
+                {translations.nav.experience[language]}
+              </button>
               <button
                 type="button"
                 onClick={() => handleTabChange("projects")}

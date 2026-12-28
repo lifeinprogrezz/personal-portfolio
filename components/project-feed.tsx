@@ -81,9 +81,19 @@ function ExpandedRightContent({ project, animationComplete }: { project: Project
         animate={{ opacity: animationComplete ? 1 : 0, y: animationComplete ? 0 : 8 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
       >
-        {project.hasFullCaseStudy === false ? (
+        {project.link && project.hasFullCaseStudy === false ? (
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="block w-full text-center py-2.5 text-xs tracking-wider text-background bg-foreground hover:opacity-80 transition-opacity cursor-pointer mb-5"
+          >
+            {translations.projectFeed.openLink[language]}
+          </a>
+        ) : project.hasFullCaseStudy === false ? (
           <div className="block w-full text-center py-2.5 text-xs tracking-wider text-background bg-foreground mb-5">
-            No Full Case Study Yet
+            {translations.projectFeed.noCaseStudy[language]}
           </div>
         ) : (
           <Link
@@ -92,6 +102,7 @@ function ExpandedRightContent({ project, animationComplete }: { project: Project
               e.stopPropagation()
               try {
                 sessionStorage.setItem("portfolio-scroll-y", String(window.scrollY))
+                sessionStorage.setItem("portfolio-tab", project.category)
               } catch {}
             }}
             className="block w-full text-center py-2.5 text-xs tracking-wider text-background bg-foreground hover:opacity-80 transition-opacity cursor-pointer mb-5"
@@ -175,10 +186,20 @@ function MobileExpandedContent({ project, animationComplete }: { project: Projec
           animate={{ opacity: animationComplete ? 1 : 0, y: animationComplete ? 0 : 6 }}
           transition={{ duration: 0.3, delay: 0.15 }}
         >
-          {project.hasFullCaseStudy === false ? (
+          {project.link && project.hasFullCaseStudy === false ? (
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="block w-full text-center py-3 text-xs tracking-wider text-background bg-foreground hover:opacity-80 transition-opacity cursor-pointer mb-4"
+          >
+            {translations.projectFeed.openLink[language]}
+          </a>
+        ) : project.hasFullCaseStudy === false ? (
             <div className="block w-full text-center py-3 text-xs tracking-wider text-background bg-foreground mb-4">
-              No Full Case Study Yet
-            </div>
+            {translations.projectFeed.noCaseStudy[language]}
+          </div>
           ) : (
             <Link
               href={`/projects/${project.caseStudySlug}`}
@@ -186,6 +207,7 @@ function MobileExpandedContent({ project, animationComplete }: { project: Projec
                 e.stopPropagation()
                 try {
                   sessionStorage.setItem("portfolio-scroll-y", String(window.scrollY))
+                sessionStorage.setItem("portfolio-tab", project.category)
                 } catch {}
               }}
               className="block w-full text-center py-3 text-xs tracking-wider text-background bg-foreground hover:opacity-80 transition-opacity cursor-pointer mb-4"
@@ -218,36 +240,12 @@ function MobileExpandedContent({ project, animationComplete }: { project: Projec
   )
 }
 
-export function ProjectFeed() {
+export function ProjectFeed({ category }: { category: Project["category"] }) {
   // Use a Set to track multiple expanded projects simultaneously
   const [expandedProjectIds, setExpandedProjectIds] = useState<Set<string>>(new Set())
-  const [visibleProjects, setVisibleProjects] = useState<Project[]>(projects)
+  const visibleProjects = projects.filter((p) => p.category === category)
   // Track which projects have been collapsed due to scrolling out of view
   const collapsedByScrollRef = useRef<Set<string>>(new Set())
-  const observerRef = useRef<HTMLDivElement>(null)
-
-  // Infinite scroll - duplicate projects when reaching the end
-  const loadMore = useCallback(() => {
-    setVisibleProjects((prev) => [...prev, ...projects])
-  }, [])
-
-  // Intersection observer for infinite scroll
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          loadMore()
-        }
-      },
-      { threshold: 0.1 }
-    )
-
-    if (observerRef.current) {
-      observer.observe(observerRef.current)
-    }
-
-    return () => observer.disconnect()
-  }, [loadMore])
 
   // Handle collapsing projects when they scroll completely out of view (desktop only)
   const handleOutOfView = useCallback((projectId: string) => {
@@ -348,9 +346,6 @@ export function ProjectFeed() {
               />
             )
           })}
-
-          {/* Load more trigger */}
-          <div ref={observerRef} className="h-4" />
         </div>
       </div>
     </LayoutGroup>
@@ -771,7 +766,8 @@ function ProjectItem({ project, uniqueId, isExpanded, onProjectClick, onMobilePr
             <motion.div
               layoutId={`project-card-${uniqueId}`}
               className="flex-shrink-0 overflow-hidden relative"
-              style={{ backgroundColor: project.brandColor }}
+              // Leave room for the two 260px side columns on small laptops
+              style={{ backgroundColor: project.brandColor, maxWidth: isExpanded ? "calc(100vw - 540px)" : undefined }}
               animate={{
                 width: isExpanded ? 825 : 550,
                 aspectRatio: "4/3",

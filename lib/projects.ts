@@ -5,6 +5,7 @@ export interface ProjectStat {
 
 export interface Project {
   id: string
+  category: "experience" | "project"
   title: string
   location: string
   year: string
@@ -17,11 +18,13 @@ export interface Project {
   caseStudyStats: ProjectStat[]
   caseStudySlug: string
   hasFullCaseStudy?: boolean
+  link?: string
 }
 
 export const projects: Project[] = [
   {
     id: "kintai",
+    category: "experience",
     title: "Kintai",
     location: "PRODUCT OWNER",
     year: "2026",
@@ -37,6 +40,7 @@ export const projects: Project[] = [
   },
   {
     id: "slop-or-real",
+    category: "project",
     title: "Slop or real?",
     location: "BUILDER",
     year: "2026",
@@ -58,8 +62,9 @@ export const projects: Project[] = [
   },
   {
     id: "gliquid",
+    category: "experience",
     title: "Gliquid",
-    location: "FOUNDER",
+    location: "FOUNDER & CEO",
     year: "2025",
     productType: "Decentralized Exchange",
     description: "Gliquid is a next-generation decentralized exchange built for seamless token swaps and liquidity provision. The platform combines cutting-edge AMM technology with an intuitive user interface, enabling users to trade with minimal slippage and maximum efficiency across multiple blockchain networks.",
@@ -72,7 +77,7 @@ export const projects: Project[] = [
     ],
     caseStudyBlurb: "In a highly technical market, we bet on speed and simplicity. Gliquid automated the most frustrating parts of trading in one clear interface and returned around 90% of its fees to users. It grew organically to 5,000 users and $375M in trading volume in six months.",
     caseStudyStats: [
-      { value: "$375M", label: "Transaction Volume" },
+      { value: "$375M", label: "Trading Volume" },
       { value: "~$600k", label: "Fees Generated" },
       { value: "5,000+", label: "Unique Wallets" },
     ],
@@ -80,8 +85,9 @@ export const projects: Project[] = [
   },
   {
     id: "tierra-labs",
+    category: "experience",
     title: "Tierra Labs",
-    location: "FOUNDER",
+    location: "FOUNDER & CEO",
     year: "2024",
     productType: "Social DeFi App",
     description: "Tierra Labs revolutionizes decentralized finance by combining social features with DeFi primitives. Users can follow top traders, share strategies, and participate in community-driven investment DAOs, all while maintaining full custody of their assets through smart contract integration.",
@@ -96,7 +102,7 @@ export const projects: Project[] = [
       "/images/tierra-laptop-2.png",
       "/images/tierra-laptop-3.png"
     ],
-    caseStudyBlurb: "What started as a consumer social app faced a hard reality: the model simply wasn't sustainable. Listening to the market, we executed a complete pivot from a high-friction B2C app into a B2B AI infrastructure. By building an automated support system for niche blockchain communities, we turned a struggling platform into a B2B AI product.",
+    caseStudyBlurb: "We stopped a social investing app with a 1,200-user waitlist because the unit economics did not work. We pivoted to an AI support agent (RAG) for blockchain projects, and Berachain gave us a $150,000 token grant.",
     caseStudyStats: [
       { value: "$150k", label: "Token Grant (Berachain)" },
       { value: "2,000+", label: "Community Members" },
@@ -105,9 +111,66 @@ export const projects: Project[] = [
     caseStudySlug: "tierra-labs",
   },
   {
+    id: "distronow",
+    category: "project",
+    title: "DistroNow",
+    location: "STRATEGIC ADVISOR",
+    year: "2026",
+    productType: "Music Distribution",
+    description: "I built the funding case for a Spanish music distributor from scratch and got a formal offer from its Australian partner.",
+    brandColor: "#0F766E",
+    logo: "/images/distronow-logo.png",
+    gallery: [],
+    caseStudyBlurb: "I built the funding case for a Spanish music distributor from scratch and got a formal offer from its Australian partner.",
+    caseStudyStats: [
+    ],
+    caseStudySlug: "distronow",
+    hasFullCaseStudy: false,
+    link: "https://www.distronow.com",
+  },
+  {
+    id: "northgoing",
+    category: "project",
+    title: "Northgoing",
+    location: "BUILDER",
+    year: "2026",
+    productType: "AI Job Engine",
+    description: "AI job engine that finds tech roles in Europe, scores them against a candidate's profile, and prepares each application. It helped me land my current job.",
+    brandColor: "#2F6B4F",
+    logo: "/images/northgoing-logo.png",
+    gallery: [],
+    caseStudyBlurb: "AI job engine that finds tech roles in Europe, scores them against a candidate's profile, and prepares each application. It helped me land my current job.",
+    caseStudyStats: [
+    ],
+    caseStudySlug: "northgoing",
+    hasFullCaseStudy: false,
+    link: "https://northgoing.com",
+  },
+  {
+    id: "esade-electives",
+    category: "project",
+    title: "Esade Electives Board",
+    location: "BUILDER",
+    year: "2026",
+    productType: "Student Marketplace",
+    description: "Marketplace for MBA students to trade courses. 50 of 160 classmates signed up in 72 hours.",
+    brandColor: "#002E6E",
+    logo: "/images/esade-electives-logo.png",
+    gallery: [],
+    caseStudyBlurb: "Marketplace for MBA students to trade courses. 50 of 160 classmates signed up in 72 hours.",
+    caseStudyStats: [
+      { value: "50 of 160", label: "Classmates in 72 Hours" },
+      { value: "203", label: "Listings Posted" },
+    ],
+    caseStudySlug: "esade-electives",
+    hasFullCaseStudy: false,
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7462561706305712129/",
+  },
+  {
     id: "baile-das-piranhas",
+    category: "project",
     title: "Baile Das Piranhas",
-    location: "PRODUCER",
+    location: "MUSIC PRODUCER",
     year: "2024",
     productType: "Music Album",
     description: "A vibrant fusion of Brazilian funk and global sounds, Baile Das Piranhas captures the energy and spirit of street parties with infectious rhythms and bold production. Featuring collaborations with artists across multiple continents, this album pushes the boundaries of contemporary Latin music.",
@@ -127,8 +190,9 @@ export const projects: Project[] = [
   },
   {
     id: "equilibre-finance",
+    category: "experience",
     title: "Equilibre",
-    location: "FOUNDER",
+    location: "FOUNDER & CEO",
     year: "2022",
     productType: "Decentralized Exchange",
     description: "Equilibre Finance is a ve(3,3) decentralized exchange designed to provide deep liquidity and sustainable yields. The protocol incentivizes long-term liquidity provision through its innovative tokenomics model, creating a balanced ecosystem for traders and liquidity providers alike.",
@@ -137,7 +201,7 @@ export const projects: Project[] = [
     gallery: [
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/cursorful-video-1769447478333%20%28online-video-cutter.com%29-sVkQU6qlpNrvLNKLcgoFjrD6ee7PAx.mp4"
     ],
-    caseStudyBlurb: "Born from the ashes of an ecosystem hack, we built an exchange designed to solve the industry's biggest flaw: mercenary capital. By securing powerful B2B partnerships before we even launched the app, we solved the cold start problem and became the #1 exchange on KAVA.",
+    caseStudyBlurb: "After a hack ended our previous project, we built an exchange to fix mercenary capital, the money that leaves as soon as the rewards stop. We signed 15 partners one by one before launch, and became the #1 exchange on KAVA with nearly $50M in deposits within two weeks.",
     caseStudyStats: [
       { value: "~$50M", label: "Peak TVL" },
       { value: "$330k", label: "Protocol Revenue" },
@@ -147,8 +211,9 @@ export const projects: Project[] = [
   },
   {
     id: "hermes-defi",
-    title: "Hermes Defi",
-    location: "FOUNDER",
+    category: "experience",
+    title: "Hermes Protocol",
+    location: "FOUNDER & CEO",
     year: "2021",
     productType: "DeFi Suite",
     description: "Hermes Defi offers a comprehensive suite of decentralized financial tools including swapping, staking, and yield farming. Built on Harmony blockchain, Hermes provides users with fast, low-cost transactions while maintaining the security and transparency of decentralized infrastructure.",
@@ -158,7 +223,7 @@ export const projects: Project[] = [
       "/images/hermes-3.jpeg",
       "/images/hermes-1.jpeg"
     ],
-    caseStudyBlurb: "What started as a solo attempt to outsmart the market during the COVID lockdowns evolved into a premier financial hub. Driven by conviction, we built the architecture from scratch, scaled a global team, and secured heavy institutional backing to launch a massive decentralized exchange.",
+    caseStudyBlurb: "I started it alone during the COVID lockdowns. A $55,000 pre-sale sold out in under 12 hours. We then raised $550,000 from investors including M6 and the Harmony Foundation, and grew to 17 people across 8 countries.",
     caseStudyStats: [
       { value: "$550K", label: "Private Round" },
       { value: "17", label: "Person Global Team" },

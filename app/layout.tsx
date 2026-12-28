@@ -10,18 +10,25 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] });
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   themeColor: '#0a0a0a',
 }
 
 export const metadata: Metadata = {
-  title: 'Roberto Quintero',
+  metadataBase: new URL('https://www.lifeinprogrezz.com'),
+  title: {
+    default: 'Roberto Quintero',
+    template: '%s | Roberto Quintero',
+  },
   description: 'Roberto Quintero — building fintech products people actually use.',
-  generator: 'v0.app',
+  openGraph: {
+    type: 'website',
+    siteName: 'Roberto Quintero',
+    images: ['/og.png'],
+  },
+  twitter: { card: 'summary_large_image' },
   icons: {
     icon: '/favicon.png',
-    apple: '/favicon.png',
+    apple: '/apple-icon.png',
   },
 }
 

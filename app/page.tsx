@@ -14,7 +14,12 @@ const pageTransition = {
 }
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState<"projects" | "about">("projects")
+  const [activeTab, setActiveTab] = useState<"experience" | "projects" | "about">(() => {
+    // Go back to the tab that opened the case study
+    try {
+      return sessionStorage.getItem("portfolio-tab") === "project" ? "projects" : "experience"
+    } catch { return "experience" }
+  })
   // Check if returning from a case study (skip curtain animation)
   const [returningFromCase] = useState(() => {
     try {
@@ -33,6 +38,7 @@ export default function Home() {
       if (savedY) {
         const y = parseInt(savedY, 10)
         sessionStorage.removeItem("portfolio-scroll-y")
+        sessionStorage.removeItem("portfolio-tab")
         requestAnimationFrame(() => {
           window.scrollTo({ top: y, behavior: "instant" as ScrollBehavior })
         })
@@ -101,15 +107,15 @@ export default function Home() {
           <Header activeTab={activeTab} onTabChange={setActiveTab} />
         </motion.div>
         <AnimatePresence mode="wait">
-          {activeTab === "projects" && (
+          {activeTab !== "about" && (
             <motion.div
-              key="projects"
+              key={activeTab}
               initial={pageTransition.initial}
               animate={pageTransition.animate}
               exit={pageTransition.exit}
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             >
-              <ProjectFeed />
+              <ProjectFeed category={activeTab === "projects" ? "project" : "experience"} />
             </motion.div>
           )}
           {activeTab === "about" && (
