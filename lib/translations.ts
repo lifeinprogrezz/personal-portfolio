@@ -66,8 +66,8 @@ export const translations = {
     ],
     nowPlaying: { en: "NOW PLAYING", es: "REPRODUCIENDO" },
     soundQuote: {
-      en: "Sound is another form of architecture\u2014it\u2019s about structure, space, and a flow that is always evolving.",
-      es: "El sonido es otra forma de arquitectura\u2014se trata de estructura, espacio y un flujo que siempre est\u00E1 evolucionando.",
+      en: "Sound is another form of architecture.",
+      es: "El sonido es otra forma de arquitectura.",
     },
     contact: { en: "CONTACT", es: "CONTACTO" },
     letsChat: {
