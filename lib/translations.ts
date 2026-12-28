@@ -143,7 +143,6 @@ export const translations = {
     "ATS Boards Automated": { en: "ATS Boards Automated", es: "Portales ATS" },
     "Sign-Ups in 72h": { en: "Sign-Ups in 72h", es: "Registros en 72 h" },
     "Days to Build": { en: "Days to Build", es: "Días de Desarrollo" },
-    "Tracks (Album)": { en: "Tracks (Album)", es: "Canciones (Álbum)" },
     "Roles on the Map": { en: "Roles on the Map", es: "Ofertas en el Mapa" },
     "Positions Checked": { en: "Positions Checked", es: "Posiciones Revisadas" },
     "Days of Research": { en: "Days of Research", es: "D\u00edas de Investigaci\u00f3n" },

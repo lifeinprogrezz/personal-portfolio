@@ -193,7 +193,6 @@ export const projects: Project[] = [
     caseStudyStats: [
       { value: "~200k", label: "Streams (Full Catalog)" },
       { value: "12", label: "Guest Artists (Album)" },
-      { value: "9", label: "Tracks (Album)" },
     ],
     caseStudySlug: "baile-das-piranhas",
   },
