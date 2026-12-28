@@ -270,7 +270,7 @@ export function AboutSection() {
                 <p className="text-xs tracking-widest text-muted-foreground mb-4">
                   {translations.about.sectionLabel[language]}
                 </p>
-                <h2 className="text-4xl md:text-5xl xl:text-6xl font-medium text-foreground leading-tight tracking-tight text-balance">
+                <h2 className="text-4xl md:text-5xl xl:text-[3.25rem] font-medium text-foreground leading-tight tracking-tight text-balance">
                   {TAGLINE.map((tag, i) => (
                     <React.Fragment key={i}>
                       <span className="whitespace-nowrap" style={{ color: ["#5EEAD4", undefined, "#818CF8", "#D946EF"][i] }}>{tag}</span>{" "}
@@ -309,7 +309,7 @@ export function AboutSection() {
                 onMouseLeave={() => setHoveredStat(null)}
               >
                 <motion.p
-                  className="text-4xl md:text-5xl font-medium text-foreground mb-3 font-mono"
+                  className="text-4xl md:text-[2.5rem] md:leading-tight font-medium text-foreground mb-3 font-mono"
                   animate={{
                     scale: hoveredStat === i ? 1.08 : 1,
                     y: hoveredStat === i ? -3 : 0,
