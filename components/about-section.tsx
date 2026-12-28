@@ -166,9 +166,9 @@ function PhotoCarousel() {
   const currentCaption = translations.photoCaptions[aboutPhotos[currentIndex].captionKey]?.[language] ?? aboutPhotos[currentIndex].captionKey
 
   return (
-    <div className="w-full lg:w-80 relative group">
+    <div className="w-full lg:w-80 lg:h-full relative group">
       {/* Image container */}
-      <div className="relative h-96 lg:h-[26rem] overflow-hidden cursor-pointer" onClick={goToNext}>
+      <div className="relative h-96 lg:h-full overflow-hidden cursor-pointer" onClick={goToNext}>
         <AnimatePresence initial={false} custom={direction} mode="popLayout">
           <motion.div
             key={currentIndex}
@@ -227,7 +227,7 @@ function PhotoCarousel() {
       </div>
 
       {/* Progress dots */}
-      <div className="flex gap-1.5 mt-3 justify-center">
+      <div className="flex gap-1.5 mt-3 justify-center lg:absolute lg:top-full lg:inset-x-0">
         {aboutPhotos.map((_, i) => (
           <button
             type="button"
@@ -291,7 +291,7 @@ export function AboutSection() {
           </FadeInSection>
 
           {/* Photo carousel */}
-          <FadeInSection className="flex-shrink-0" delay={0.2}>
+          <FadeInSection className="flex-shrink-0 lg:mt-[3px] lg:mb-[7px]" delay={0.2}>
             <PhotoCarousel />
           </FadeInSection>
         </div>
