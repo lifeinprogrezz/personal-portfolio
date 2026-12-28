@@ -166,9 +166,9 @@ function PhotoCarousel() {
   const currentCaption = translations.photoCaptions[aboutPhotos[currentIndex].captionKey]?.[language] ?? aboutPhotos[currentIndex].captionKey
 
   return (
-    <div className="w-full lg:w-[24rem] xl:w-[30rem] 2xl:w-[36rem] relative group">
+    <div className="w-full lg:w-80 relative group">
       {/* Image container */}
-      <div className="relative h-96 lg:h-[28rem] xl:h-[34rem] 2xl:h-[38rem] overflow-hidden cursor-pointer" onClick={goToNext}>
+      <div className="relative h-96 lg:h-[26rem] overflow-hidden cursor-pointer" onClick={goToNext}>
         <AnimatePresence initial={false} custom={direction} mode="popLayout">
           <motion.div
             key={currentIndex}
@@ -191,7 +191,7 @@ function PhotoCarousel() {
                 fill
                 className="object-cover"
                 style={{ objectPosition: aboutPhotos[currentIndex].position }}
-                sizes="(max-width: 1024px) 100vw, 576px"
+                sizes="(max-width: 1024px) 100vw, 320px"
                 priority={currentIndex === 0}
               />
             </motion.div>
@@ -259,18 +259,18 @@ export function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative bg-background"
+      className="relative bg-background mx-auto max-w-6xl"
     >
       {/* Title + bio on the left, photo on the right, as one block */}
       <div className="px-6 md:px-12 pt-20 md:pt-24 pb-10 md:pb-12">
         <div className="flex flex-col lg:flex-row lg:items-stretch lg:justify-between gap-10 lg:gap-16">
           <FadeInSection className="flex-1">
-            <div className="flex h-full flex-col justify-between gap-10">
+            <div className="flex h-full flex-col justify-center gap-8">
               <div>
                 <p className="text-xs tracking-widest text-muted-foreground mb-4">
                   {translations.about.sectionLabel[language]}
                 </p>
-                <h2 className="text-4xl md:text-5xl xl:text-7xl 2xl:text-8xl font-medium text-foreground leading-tight tracking-tight text-balance max-w-5xl">
+                <h2 className="text-4xl md:text-5xl xl:text-6xl font-medium text-foreground leading-tight tracking-tight text-balance">
                   {TAGLINE.map((tag, i) => (
                     <React.Fragment key={i}>
                       <span className="whitespace-nowrap" style={{ color: ["#5EEAD4", undefined, "#818CF8", "#D946EF"][i] }}>{tag}</span>{" "}
@@ -278,8 +278,8 @@ export function AboutSection() {
                   ))}
                 </h2>
               </div>
-              <div className="max-w-2xl 2xl:max-w-4xl space-y-5 text-base md:text-lg xl:text-xl 2xl:text-2xl leading-relaxed 2xl:leading-relaxed text-muted-foreground">
-                <p className="text-foreground">{translations.about.bio1[language]}</p>
+              <div className="max-w-xl space-y-5 text-base leading-relaxed text-muted-foreground">
+                <p>{translations.about.bio1[language]}</p>
                 <p>{translations.about.bio2[language]}</p>
                 <p>
                   {translations.about.bio3[language]}{" "}
