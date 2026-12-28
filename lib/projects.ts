@@ -172,7 +172,7 @@ export const projects: Project[] = [
     caseStudyBlurb: "After a hack ended our previous project, we built an exchange to fix mercenary capital. We signed 15 partners one by one before launch, and became the #1 exchange on KAVA within two weeks.",
     caseStudyStats: [
       { value: "~$50M", label: "Peak TVL" },
-      { value: "$330k", label: "Protocol Revenue" },
+      { value: "$330k", label: "Revenue Generated" },
       { value: "$200k", label: "KAVA Grant" },
     ],
     caseStudySlug: "equilibre-finance",
