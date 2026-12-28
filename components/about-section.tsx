@@ -278,7 +278,7 @@ export function AboutSection() {
                   ))}
                 </h2>
               </div>
-              <div className="max-w-xl space-y-5 text-base leading-relaxed text-muted-foreground">
+              <div className="max-w-xl space-y-5 text-base leading-relaxed text-foreground">
                 <p>{translations.about.bio1[language]}</p>
                 <p>{translations.about.bio2[language]}</p>
                 <p>
