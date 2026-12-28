@@ -13,12 +13,12 @@ export const translations = {
   about: {
     sectionLabel: { en: "ABOUT", es: "SOBRE M\u00CD" },
   bio1: {
-      en: "I'm from Galicia and I live in Barcelona. I'm finishing my MBA at",
-      es: "Soy de Galicia y vivo en Barcelona. Estoy terminando el MBA en",
+      en: "I'm from Galicia and I live in Barcelona. I did my MBA at",
+      es: "Soy de Galicia y vivo en Barcelona. Hice el MBA en",
     },
   bio1End: {
-      en: "while I work in product at Kintai, a fintech that lends to companies.",
-      es: "mientras trabajo en producto en Kintai, una fintech que financia a empresas.",
+      en: "and now I work in product at Kintai, a fintech that lends to companies.",
+      es: "y ahora trabajo en producto en Kintai, una fintech que financia a empresas.",
     },
   bio2: {
       en: "Before this I was a founder. I started four companies in crypto and AI. Two of them lost their market when a bridge we didn't run got hacked, and both times we built the next one.",
