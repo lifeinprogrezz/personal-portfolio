@@ -60,6 +60,7 @@ export default function Home() {
   return (
     <LanguageProvider>
       <main className="relative min-h-screen bg-background">
+        <h1 className="sr-only">Roberto Quintero</h1>
         {/* Cinematic split-curtain overlay */}
         <AnimatePresence>
           {!isDone && (

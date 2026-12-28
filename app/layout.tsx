@@ -5,8 +5,9 @@ import { Analytics } from '@vercel/analytics/next'
 import { TAGLINE } from '@/lib/tagline'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+// Unused on purpose: this loads the fonts, and globals.css uses them by name
+const _geist = Geist({ subsets: ["latin"] })
+const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
     template: '%s | Roberto Quintero',
   },
   description: TAGLINE.join(' '),
+  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     siteName: 'Roberto Quintero',

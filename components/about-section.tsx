@@ -15,8 +15,6 @@ const aboutPhotos = [
   { src: "/images/roberto-7.jpeg", position: "center center", captionKey: "LIFETIME FRIEND" as const },
 ]
 
-const easeInOutCubic = [0.25, 0.1, 0.25, 1.0]
-
 // Brand colors from Projects section
 const brandColors = {
   teal: "#5EEAD4",    // Gliquid
@@ -30,19 +28,6 @@ const stats = [
   { number: "$500M+", labelKey: "onChainVolume" as const },
   { number: "$900K", labelKey: "capitalSecured" as const },
   { number: "$640K", labelKey: "revenueGenerated" as const },
-]
-
-interface ApproachItem {
-  number: string
-  index: number
-  color: string
-}
-
-const approach: ApproachItem[] = [
-  { number: "01", index: 0, color: brandColors.teal },
-  { number: "02", index: 1, color: brandColors.indigo },
-  { number: "03", index: 2, color: brandColors.red },
-  { number: "04", index: 3, color: brandColors.amber },
 ]
 
 // Same opening as the project cards: on desktop the page starts folded
@@ -124,56 +109,6 @@ function FadeInSection({
       transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1], delay }}
     >
       {children}
-    </motion.div>
-  )
-}
-
-function ApproachCard({ item, index, title, description }: { item: ApproachItem; index: number; title: string; description: string }) {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: "-50px" })
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 20 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-      transition={{ duration: 0.6, ease: easeInOutCubic, delay: index * 0.1 }}
-      className="group relative py-5"
-    >
-      <motion.div
-        whileHover={{ x: 4 }}
-        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <div
-          className="flex items-start gap-6 pl-4 border-l-2 transition-colors duration-300"
-          style={{
-            borderLeftColor: "transparent",
-          }}
-          onMouseEnter={(e) => { e.currentTarget.style.borderLeftColor = item.color }}
-          onMouseLeave={(e) => { e.currentTarget.style.borderLeftColor = "transparent" }}
-        >
-          {/* Number with color accent */}
-          <div className="flex-shrink-0">
-            <span
-              className="text-xs font-mono tracking-wider"
-              style={{ color: item.color }}
-            >
-              {item.number}
-            </span>
-          </div>
-
-          {/* Content */}
-          <div className="flex-1">
-            <h3 className="text-lg font-medium text-foreground mb-2 tracking-tight">
-              {title}
-            </h3>
-            <p className="text-sm text-muted-foreground leading-relaxed max-w-md">
-              {description}
-            </p>
-          </div>
-        </div>
-      </motion.div>
-      <div className="h-px bg-border mt-5" />
     </motion.div>
   )
 }

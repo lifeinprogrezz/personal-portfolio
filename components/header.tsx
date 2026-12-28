@@ -55,6 +55,7 @@ export function Header({ activeTab, onTabChange }: HeaderProps) {
           <button
             type="button"
             onClick={() => handleTabChange("experience")}
+            aria-current={activeTab === "experience" ? "page" : undefined}
             className={`relative text-xs tracking-wider transition-colors cursor-pointer pb-1 ${
               activeTab === "experience"
                 ? "text-foreground"
@@ -73,6 +74,7 @@ export function Header({ activeTab, onTabChange }: HeaderProps) {
           <button
             type="button"
             onClick={() => handleTabChange("projects")}
+            aria-current={activeTab === "projects" ? "page" : undefined}
             className={`relative text-xs tracking-wider transition-colors cursor-pointer pb-1 ${
               activeTab === "projects"
                 ? "text-foreground"
@@ -91,6 +93,7 @@ export function Header({ activeTab, onTabChange }: HeaderProps) {
           <button
             type="button"
             onClick={() => handleTabChange("about")}
+            aria-current={activeTab === "about" ? "page" : undefined}
             className={`relative text-xs tracking-wider transition-colors cursor-pointer pb-1 ${
               activeTab === "about"
                 ? "text-foreground"
@@ -118,7 +121,7 @@ export function Header({ activeTab, onTabChange }: HeaderProps) {
             whileHover={{ y: -2, scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            aria-label={language === "en" ? "Switch to Spanish" : "Cambiar a Ingles"}
+            aria-label={language === "en" ? "Switch to Spanish" : "Cambiar a inglés"}
           >
             <span className={`transition-colors ${language === "en" ? "text-foreground" : "text-muted-foreground"}`}>EN</span>
             <span className="text-muted-foreground/40 mx-0.5">/</span>
@@ -237,6 +240,7 @@ export function Header({ activeTab, onTabChange }: HeaderProps) {
               <button
                 type="button"
                 onClick={() => handleTabChange("experience")}
+            aria-current={activeTab === "experience" ? "page" : undefined}
                 className={`text-left py-3 text-sm tracking-wider transition-colors cursor-pointer ${
                   activeTab === "experience"
                     ? "text-foreground"
@@ -248,6 +252,7 @@ export function Header({ activeTab, onTabChange }: HeaderProps) {
               <button
                 type="button"
                 onClick={() => handleTabChange("projects")}
+            aria-current={activeTab === "projects" ? "page" : undefined}
                 className={`text-left py-3 text-sm tracking-wider transition-colors cursor-pointer ${
                   activeTab === "projects"
                     ? "text-foreground"
@@ -259,6 +264,7 @@ export function Header({ activeTab, onTabChange }: HeaderProps) {
               <button
                 type="button"
                 onClick={() => handleTabChange("about")}
+            aria-current={activeTab === "about" ? "page" : undefined}
                 className={`text-left py-3 text-sm tracking-wider transition-colors cursor-pointer ${
                   activeTab === "about"
                     ? "text-foreground"
@@ -276,7 +282,7 @@ export function Header({ activeTab, onTabChange }: HeaderProps) {
                 type="button"
                 onClick={toggleLanguage}
                 className="flex items-center py-3 text-sm tracking-wider cursor-pointer"
-                aria-label={language === "en" ? "Switch to Spanish" : "Cambiar a Ingles"}
+                aria-label={language === "en" ? "Switch to Spanish" : "Cambiar a inglés"}
               >
                 <span className={`transition-colors ${language === "en" ? "text-foreground" : "text-muted-foreground"}`}>EN</span>
                 <span className="text-muted-foreground/40 mx-1">/</span>

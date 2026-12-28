@@ -1,8 +1,7 @@
 "use client"
 
-import React from "react"
+import type React from "react"
 import { useState, useEffect, useRef, useCallback } from "react"
-import VideoPlayer from "@/components/video-player"
 import { projects, Project } from "@/lib/projects"
 import { motion, AnimatePresence, frame, cancelFrame, cubicBezier } from "framer-motion"
 import Image from "next/image"
@@ -16,16 +15,19 @@ const easeInOutCubic = [0.6, 0, 0.2, 1] as const
 const EXPAND_DURATION = 0.95
 const expandTransition = { duration: EXPAND_DURATION, ease: easeInOutCubic }
 
-// Helper to detect if a gallery item is a video
-const isVideo = (src: string) => {
-  const videoExtensions = ['.mp4', '.webm', '.mov', '.ogg']
-  return videoExtensions.some(ext => src.toLowerCase().includes(ext))
-}
-
 // Fixed dimensions for stable layout - no resizing ever (DESKTOP ONLY)
 const COLLAPSED_HEIGHT = 465
 const EXPANDED_HEIGHT = 671
 const EXPANDED_MARGIN = 32
+
+// Enter or Space opens a card, like a click
+function openWithKeyboard(e: React.KeyboardEvent, open: () => void) {
+  if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return
+  e.preventDefault()
+  // Any key stops the centering, so this one must not reach the window
+  e.stopPropagation()
+  open()
+}
 
 // Sub-components that use hooks (useLanguage) - extracted to avoid conditional hook calls
 function ExpandedYearProduct({ project, isExpanded, animationComplete }: { project: Project; isExpanded: boolean; animationComplete: boolean }) {
@@ -247,8 +249,6 @@ export function ProjectFeed({ category }: { category: Project["category"] }) {
   // Use a Set to track multiple expanded projects simultaneously
   const [expandedProjectIds, setExpandedProjectIds] = useState<Set<string>>(new Set())
   const [visibleProjects, setVisibleProjects] = useState<Project[]>(() => projects.filter((p) => p.category === category))
-  // Track which projects have been collapsed due to scrolling out of view
-  const collapsedByScrollRef = useRef<Set<string>>(new Set())
   const observerRef = useRef<HTMLDivElement>(null)
 
   // Infinite scroll - duplicate projects when reaching the end
@@ -280,7 +280,6 @@ export function ProjectFeed({ category }: { category: Project["category"] }) {
       if (prev.has(projectId)) {
         const newSet = new Set(prev)
         newSet.delete(projectId)
-        collapsedByScrollRef.current.add(projectId)
         return newSet
       }
       return prev
@@ -336,7 +335,7 @@ export function ProjectFeed({ category }: { category: Project["category"] }) {
   }
 
   // Desktop click handler
-  const handleProjectClick = (projectId: string, element: HTMLDivElement | null, isCurrentlyExpanded: boolean, projectIndex: number) => {
+  const handleProjectClick = (projectId: string, element: HTMLDivElement | null, isCurrentlyExpanded: boolean) => {
     if (isCurrentlyExpanded) {
       return
     }
@@ -344,7 +343,6 @@ export function ProjectFeed({ category }: { category: Project["category"] }) {
     setExpandedProjectIds(prev => {
       const newSet = new Set(prev)
       newSet.add(projectId)
-      collapsedByScrollRef.current.delete(projectId)
       return newSet
     })
     
@@ -397,7 +395,7 @@ interface ProjectItemProps {
   project: Project
   uniqueId: string
   isExpanded: boolean
-  onProjectClick: (projectId: string, element: HTMLDivElement | null, isCurrentlyExpanded: boolean, projectIndex: number) => void
+  onProjectClick: (projectId: string, element: HTMLDivElement | null, isCurrentlyExpanded: boolean) => void
   onMobileProjectTap: (projectId: string) => void
   onOutOfView: (projectId: string) => void
   index: number
@@ -406,7 +404,6 @@ interface ProjectItemProps {
 function ProjectItem({ project, uniqueId, isExpanded, onProjectClick, onMobileProjectTap, onOutOfView, index }: ProjectItemProps) {
   const [isVisible, setIsVisible] = useState(false)
   const [animationComplete, setAnimationComplete] = useState(false)
-  const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const itemRef = useRef<HTMLDivElement>(null)
   const isInViewportRef = useRef(true)
 
@@ -440,7 +437,7 @@ function ProjectItem({ project, uniqueId, isExpanded, onProjectClick, onMobilePr
   // Desktop click handler with visibility gating
   const handleClick = () => {
     if (!itemRef.current) {
-      onProjectClick(uniqueId, itemRef.current, isExpanded, index)
+      onProjectClick(uniqueId, itemRef.current, isExpanded)
       return
     }
     
@@ -456,48 +453,7 @@ function ProjectItem({ project, uniqueId, isExpanded, onProjectClick, onMobilePr
       }
     }
     
-    onProjectClick(uniqueId, itemRef.current, isExpanded, index)
-  }
-
-  // Gallery click handler (desktop) - left side goes back, right side goes forward
-  const handleGalleryClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (isExpanded && project.gallery.length > 0) {
-      e.stopPropagation()
-      const rect = e.currentTarget.getBoundingClientRect()
-      const clickX = e.clientX - rect.left
-      const halfWidth = rect.width / 2
-      const totalItems = project.gallery.length + 1
-      
-      if (clickX < halfWidth) {
-        setCurrentImageIndex((prev) => (prev - 1 + totalItems) % totalItems)
-      } else {
-        setCurrentImageIndex((prev) => (prev + 1) % totalItems)
-      }
-    }
-  }
-
-  // Mobile swipe support for gallery
-  const touchStartRef = useRef<{ x: number; y: number } | null>(null)
-  const handleTouchStart = (e: React.TouchEvent) => {
-    if (!isExpanded || project.gallery.length === 0) return
-    touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }
-  }
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (!touchStartRef.current || !isExpanded || project.gallery.length === 0) return
-    const deltaX = e.changedTouches[0].clientX - touchStartRef.current.x
-    const deltaY = e.changedTouches[0].clientY - touchStartRef.current.y
-    // Only trigger if horizontal swipe is dominant and significant
-    if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
-      const totalItems = project.gallery.length + 1
-      if (deltaX < 0) {
-        // Swipe left = next
-        setCurrentImageIndex((prev) => (prev + 1) % totalItems)
-      } else {
-        // Swipe right = prev
-        setCurrentImageIndex((prev) => (prev - 1 + totalItems) % totalItems)
-      }
-    }
-    touchStartRef.current = null
+    onProjectClick(uniqueId, itemRef.current, isExpanded)
   }
 
   useEffect(() => {
@@ -517,11 +473,10 @@ function ProjectItem({ project, uniqueId, isExpanded, onProjectClick, onMobilePr
     return () => observer.disconnect()
   }, [])
 
-  // Reset animation state and image index when collapsed
+  // Reset animation state when collapsed
   useEffect(() => {
     if (!isExpanded) {
       setAnimationComplete(false)
-      setCurrentImageIndex(0)
     }
   }, [isExpanded])
 
@@ -540,86 +495,6 @@ function ProjectItem({ project, uniqueId, isExpanded, onProjectClick, onMobilePr
     : project.id === "hermes-defi" 
       ? "saturate(1.5) contrast(1.15)" 
       : "none"
-
-  // Gallery rendering shared between mobile and desktop
-  const renderGallery = (containerClass: string) => (
-    <>
-      {project.gallery.length > 0 && (
-        <div 
-          className="absolute inset-0"
-          style={{
-            backgroundColor: "#fff",
-            opacity: isExpanded && animationComplete && currentImageIndex > 0 ? 1 : 0,
-            transition: "opacity 300ms ease-in-out",
-            zIndex: 1
-          }}
-        />
-      )}
-      {project.gallery.length > 0 && project.gallery.map((src, idx) => {
-        const isEquilibreDashboard = src.includes("equilibre-dashboard")
-        const isHermesChartsImage = src.includes("hermes-2")
-        const isActive = isExpanded && animationComplete && currentImageIndex === idx + 1
-        const isVideoFile = isVideo(src)
-        
-        return (
-          <div
-            key={idx}
-            className="absolute inset-0"
-            style={{ 
-              opacity: isActive ? 1 : 0,
-              zIndex: isActive ? 3 : 2,
-              transition: "opacity 700ms ease-in-out",
-              pointerEvents: isActive ? "auto" : "none"
-            }}
-          >
-            {isVideoFile ? (
-              <VideoPlayer
-                src={src}
-                isActive={isActive}
-                onEnded={() => {
-                  const isLastItem = idx === project.gallery.length - 1
-                  if (isLastItem) {
-                    setCurrentImageIndex(0)
-                  } else {
-                    setCurrentImageIndex(idx + 2)
-                  }
-                }}
-                onClick={(e) => {
-                  e.stopPropagation()
-                  const rect = e.currentTarget.getBoundingClientRect()
-                  const clickX = e.clientX - rect.left
-                  const halfWidth = rect.width / 2
-                  const totalItems = project.gallery.length + 1
-                  
-                  if (clickX < halfWidth) {
-                    setCurrentImageIndex((prev) => (prev - 1 + totalItems) % totalItems)
-                  } else {
-                    setCurrentImageIndex((prev) => (prev + 1) % totalItems)
-                  }
-                }}
-              />
-            ) : (
-              <Image
-                src={src || "/placeholder.svg"}
-                alt={`${project.title} - Image ${idx + 1}`}
-                fill
-                className="object-contain"
-                sizes="(max-width: 1024px) 100vw, 825px"
-                style={
-                  isEquilibreDashboard 
-                    ? { filter: "contrast(1.05) saturate(1.1) brightness(1.02)" }
-                    : isHermesChartsImage 
-                      ? { objectPosition: "top" }
-                      : undefined
-                }
-              />
-            )}
-          </div>
-        )
-      })}
-
-    </>
-  )
 
   return (
     <div ref={itemRef}>
@@ -642,14 +517,20 @@ function ProjectItem({ project, uniqueId, isExpanded, onProjectClick, onMobilePr
           className="mb-6 cursor-pointer"
           onClick={() => onMobileProjectTap(uniqueId)}
         >
-          {/* Solid brand color block - full width (gallery only accessible via case study) */}
+          {/* Solid brand color block - full width */}
           <div 
             className="relative w-full overflow-hidden"
             style={{ backgroundColor: project.brandColor, aspectRatio: "4/3" }}
           />
 
           {/* Metadata row below image */}
-          <div className="flex items-center gap-3 px-4 py-3">
+          <div
+            className="flex items-center gap-3 px-4 py-3"
+            role="button"
+            tabIndex={0}
+            aria-expanded={isExpanded}
+            onKeyDown={(e) => openWithKeyboard(e, () => onMobileProjectTap(uniqueId))}
+          >
             {/* Logo */}
             <div 
               className="relative w-9 h-9 flex-shrink-0 overflow-hidden rounded-lg shadow-sm"
@@ -723,6 +604,11 @@ function ProjectItem({ project, uniqueId, isExpanded, onProjectClick, onMobilePr
           onMouseEnter={(e) => { if (!isExpanded) e.currentTarget.style.boxShadow = `inset 2px 0 0 0 ${project.brandColor}` }}
           onMouseLeave={(e) => { if (!isExpanded) e.currentTarget.style.boxShadow = "inset 0 0 0 0 transparent" }}
           onClick={handleClick}
+          // Once open it holds links, so it stops being a button
+          role={isExpanded ? undefined : "button"}
+          tabIndex={isExpanded ? -1 : 0}
+          aria-label={isExpanded ? undefined : project.title}
+          onKeyDown={(e) => openWithKeyboard(e, () => onProjectClick(uniqueId, itemRef.current, isExpanded))}
         >
           <div className="flex items-start justify-center">
             {/* LEFT COLUMN - Metadata */}

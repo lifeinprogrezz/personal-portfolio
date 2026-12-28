@@ -11,10 +11,15 @@ const findProject = (slug: string) =>
     ? projects.find((p) => p.caseStudySlug === slug)
     : undefined
 
+// Build every case study once, instead of on each visit
+export function generateStaticParams() {
+  return caseStudies.map(({ slug }) => ({ slug }))
+}
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const project = findProject((await params).slug)
   if (!project) return {}
-  return { title: project.title, description: project.caseStudyBlurb }
+  return { title: project.title, description: project.caseStudyBlurb, alternates: { canonical: `/projects/${project.caseStudySlug}` } }
 }
 
 export default async function ProjectLayout({ params, children }: Params & { children: React.ReactNode }) {

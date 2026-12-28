@@ -11,8 +11,6 @@ import { CaseStudyFooter } from "@/components/case-study-footer"
 import { LanguageProvider, useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
 
-const easeInOutCubic = [0.25, 0.1, 0.25, 1.0]
-
 // Parse markdown-style [text](url) links in text content
 function renderTextWithLinks(text: string, brandColor: string): React.ReactNode {
   const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g
