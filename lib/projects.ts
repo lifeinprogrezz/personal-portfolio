@@ -63,11 +63,11 @@ export const projects: Project[] = [
   {
     id: "gliquid",
     category: "experience",
-    title: "Gliquid",
+    title: "GLIQUID",
     location: "FOUNDER & CEO",
     year: "2025",
     productType: "Decentralized Exchange",
-    description: "Gliquid is a next-generation decentralized exchange built for seamless token swaps and liquidity provision. The platform combines cutting-edge AMM technology with an intuitive user interface, enabling users to trade with minimal slippage and maximum efficiency across multiple blockchain networks.",
+    description: "GLIQUID is a next-generation decentralized exchange built for seamless token swaps and liquidity provision. The platform combines cutting-edge AMM technology with an intuitive user interface, enabling users to trade with minimal slippage and maximum efficiency across multiple blockchain networks.",
     brandColor: "#5EEAD4",
     logo: "/images/logo.png",
     gallery: [
@@ -75,7 +75,7 @@ export const projects: Project[] = [
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/2Dise%C3%B1o%20sin%20t%C3%ADtulo%20%281%29-kWJeJR9G23KCdkst3Q5gb8Mj071KBC.mp4",
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/3Dise%C3%B1o%20sin%20t%C3%ADtulo%20%285%29-AJV5B4D3xzkOA27BdZTCYeGaPEbWAK.mp4"
     ],
-    caseStudyBlurb: "In a highly technical market, we bet on speed and simplicity. Gliquid automated the most frustrating parts of trading in one clear interface and returned around 90% of its fees to users. It grew organically to 5,000 users and $375M in trading volume in six months.",
+    caseStudyBlurb: "In a highly technical market, we bet on speed and simplicity. GLIQUID automated the most frustrating parts of trading in one clear interface and returned around 90% of its fees to users. It grew organically to 5,000 users and $375M in trading volume in six months.",
     caseStudyStats: [
       { value: "$375M", label: "Trading Volume" },
       { value: "~$600k", label: "Fees Generated" },
@@ -169,10 +169,10 @@ export const projects: Project[] = [
   {
     id: "baile-das-piranhas",
     category: "project",
-    title: "Baile Das Piranhas",
+    title: "05shawty",
     location: "MUSIC PRODUCER",
-    year: "2024",
-    productType: "Music Album",
+    year: "2022",
+    productType: "Music Production",
     description: "A vibrant fusion of Brazilian funk and global sounds, Baile Das Piranhas captures the energy and spirit of street parties with infectious rhythms and bold production. Featuring collaborations with artists across multiple continents, this album pushes the boundaries of contemporary Latin music.",
     brandColor: "#E63946",
     logo: "/images/baile-05-logo.png",
@@ -180,10 +180,10 @@ export const projects: Project[] = [
       "/images/baile-das-piranhas-main.jpg",
       "/images/baile-das-piranhas-back.jpg"
     ],
-    caseStudyBlurb: "I produced this 9-track album with Brabo Dinovo. It mixes Atlanta Plugg, Northern California rap, and Brazilian culture. I ran the studio sessions with artists such as Kaydy Cain and MDA, took it to the final master, and planned the release with the label Honey Money.",
+    caseStudyBlurb: "Produced three EPs and 'Baile Das Piranhas', a 9-track album with Brabo Dinovo, released by the label Honey Money. The album features 12 guest artists, including Kaydy Cain and MDA. Reached around 200,000 streams across my full catalog, played club sets, and was a guest at a producer workshop in Madrid.",
     caseStudyStats: [
       { value: "~200k", label: "Streams (Full Catalog)" },
-      { value: "12", label: "Collaborating Artists" },
+      { value: "12", label: "Guest Artists (Album)" },
       { value: "2", label: "Live Shows" },
     ],
     caseStudySlug: "baile-das-piranhas",
@@ -191,7 +191,7 @@ export const projects: Project[] = [
   {
     id: "equilibre-finance",
     category: "experience",
-    title: "Equilibre",
+    title: "Equilibre Labs",
     location: "FOUNDER & CEO",
     year: "2022",
     productType: "Decentralized Exchange",

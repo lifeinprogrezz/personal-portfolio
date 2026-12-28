@@ -123,16 +123,16 @@ export const translations = {
       es: "Le di a un equipo de agentes de IA un mes para encontrar una ventaja en DeFi. Revisaron 13,4 millones de posiciones y no invert\u00ed nada. Convert\u00ed los resultados en una herramienta gratuita y de c\u00f3digo abierto que dice a los agentes de IA c\u00f3mo les fue a ideas parecidas cuando se probaron.",
     },
     gliquid: {
-      en: "In a highly technical market, we bet on speed and simplicity. Gliquid automated the most frustrating parts of trading in one clear interface and returned around 90% of its fees to users. It grew organically to 5,000 users and $375M in trading volume in six months.",
-      es: "En un mercado muy t\u00E9cnico, apostamos por la velocidad y la sencillez. Gliquid automatiz\u00F3 las partes m\u00E1s frustrantes del trading en una interfaz clara y devolvi\u00F3 alrededor del 90% de sus comisiones a los usuarios. Creci\u00F3 de forma org\u00E1nica hasta 5.000 usuarios y $375M en volumen de trading en seis meses.",
+      en: "In a highly technical market, we bet on speed and simplicity. GLIQUID automated the most frustrating parts of trading in one clear interface and returned around 90% of its fees to users. It grew organically to 5,000 users and $375M in trading volume in six months.",
+      es: "En un mercado muy t\u00E9cnico, apostamos por la velocidad y la sencillez. GLIQUID automatiz\u00F3 las partes m\u00E1s frustrantes del trading en una interfaz clara y devolvi\u00F3 alrededor del 90% de sus comisiones a los usuarios. Creci\u00F3 de forma org\u00E1nica hasta 5.000 usuarios y $375M en volumen de trading en seis meses.",
     },
     "tierra-labs": {
       en: "We stopped a social investing app with a 1,200-user waitlist because the unit economics did not work. We pivoted to an AI support agent (RAG) for blockchain projects, and Berachain gave us a $150,000 token grant.",
       es: "Paramos una app de inversión social con 1.200 usuarios en lista de espera porque los números no salían. Pivotamos a un agente de soporte con IA (RAG) para proyectos blockchain, y Berachain nos dio un grant de $150,000 en tokens.",
     },
     "baile-das-piranhas": {
-      en: "I produced this 9-track album with Brabo Dinovo. It mixes Atlanta Plugg, Northern California rap, and Brazilian culture. I ran the studio sessions with artists such as Kaydy Cain and MDA, took it to the final master, and planned the release with the label Honey Money.",
-      es: "Produje este \u00E1lbum de 9 canciones con Brabo Dinovo. Mezcla el Plugg de Atlanta, el rap del norte de California y la cultura brasile\u00F1a. Llev\u00E9 las sesiones de estudio con artistas como Kaydy Cain y MDA, lo llev\u00E9 hasta el master final y planifiqu\u00E9 el lanzamiento con el sello Honey Money.",
+      en: "Produced three EPs and 'Baile Das Piranhas', a 9-track album with Brabo Dinovo, released by the label Honey Money. The album features 12 guest artists, including Kaydy Cain and MDA. Reached around 200,000 streams across my full catalog, played club sets, and was a guest at a producer workshop in Madrid.",
+      es: "Produje tres EPs y 'Baile Das Piranhas', un álbum de 9 canciones con Brabo Dinovo que salió con el sello Honey Money. En el álbum participan 12 artistas invitados, entre ellos Kaydy Cain y MDA. Llegué a unas 200.000 escuchas en todo mi catálogo, pinché en clubs y fui invitado a un workshop de productores en Madrid.",
     },
     "equilibre-finance": {
       en: "After a hack ended our previous project, we built an exchange to fix mercenary capital, the money that leaves as soon as the rewards stop. We signed 15 partners one by one before launch, and became the #1 exchange on KAVA with nearly $50M in deposits within two weeks.",
@@ -158,7 +158,7 @@ export const translations = {
     "Community Members": { en: "Community Members", es: "Miembros de la Comunidad" },
     "Collectible Sales": { en: "Collectible Sales", es: "Ventas de Coleccionables" },
     "Streams (Full Catalog)": { en: "Streams (Full Catalog)", es: "Reproducciones (Todo el Cat\u00E1logo)" },
-    "Collaborating Artists": { en: "Collaborating Artists", es: "Artistas Colaboradores" },
+    "Guest Artists (Album)": { en: "Guest Artists (Album)", es: "Artistas Invitados (Álbum)" },
     "Live Shows": { en: "Live Shows", es: "Shows en Vivo" },
     "Peak TVL": { en: "Peak TVL", es: "TVL M\u00E1ximo" },
     "Protocol Revenue": { en: "Protocol Revenue", es: "Ingresos del Protocolo" },
@@ -176,15 +176,15 @@ export const translations = {
     "Open-Source AI Tool": { en: "Open-Source AI Tool", es: "Herramienta de IA Open Source" },
     "Decentralized Exchange": { en: "Decentralized Exchange", es: "Exchange Descentralizado" },
     "Social DeFi App": { en: "Social DeFi App", es: "App Social DeFi" },
-    "Music Album": { en: "Music Album", es: "\u00C1lbum Musical" },
+    "Music Production": { en: "Music Production", es: "Producción Musical" },
     "DeFi Suite": { en: "DeFi Suite", es: "Suite DeFi" },
   },
 
   // Project descriptions
   projectDescriptions: {
     gliquid: {
-      en: "Gliquid is a next-generation decentralized exchange built for seamless token swaps and liquidity provision. The platform combines cutting-edge AMM technology with an intuitive user interface, enabling users to trade with minimal slippage and maximum efficiency across multiple blockchain networks.",
-      es: "Gliquid es un exchange descentralizado de nueva generaci\u00F3n construido para intercambios de tokens y provisi\u00F3n de liquidez sin fricci\u00F3n. La plataforma combina tecnolog\u00EDa AMM de vanguardia con una interfaz de usuario intuitiva, permitiendo a los usuarios operar con m\u00EDnimo deslizamiento y m\u00E1xima eficiencia en m\u00FAltiples redes blockchain.",
+      en: "GLIQUID is a next-generation decentralized exchange built for seamless token swaps and liquidity provision. The platform combines cutting-edge AMM technology with an intuitive user interface, enabling users to trade with minimal slippage and maximum efficiency across multiple blockchain networks.",
+      es: "GLIQUID es un exchange descentralizado de nueva generaci\u00F3n construido para intercambios de tokens y provisi\u00F3n de liquidez sin fricci\u00F3n. La plataforma combina tecnolog\u00EDa AMM de vanguardia con una interfaz de usuario intuitiva, permitiendo a los usuarios operar con m\u00EDnimo deslizamiento y m\u00E1xima eficiencia en m\u00FAltiples redes blockchain.",
     },
     "tierra-labs": {
       en: "Tierra Labs revolutionizes decentralized finance by combining social features with DeFi primitives. Users can follow top traders, share strategies, and participate in community-driven investment DAOs, all while maintaining full custody of their assets through smart contract integration.",
