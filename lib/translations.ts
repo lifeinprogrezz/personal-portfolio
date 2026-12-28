@@ -108,32 +108,32 @@ export const translations = {
       es: "Motor de empleo con IA que encuentra puestos tech en Europa, los puntúa según el perfil del candidato y prepara cada candidatura. Me ayudó a conseguir mi trabajo actual.",
     },
     "esade-electives": {
-      en: "Marketplace for MBA students to trade courses. 50 of 160 classmates signed up in 72 hours.",
-      es: "Marketplace para que los estudiantes del MBA intercambien asignaturas. 50 de 160 compañeros se registraron en 72 horas.",
+      en: "Marketplace for MBA students to trade courses. I tested the idea in the class WhatsApp group, built it in four days, and launched it with two messages.",
+      es: "Marketplace para que los estudiantes del MBA intercambien asignaturas. Probé la idea en el grupo de WhatsApp de clase, lo construí en cuatro días y lo lancé con dos mensajes.",
     },
     "slop-or-real": {
-      en: "Gave AI agents one month to find an edge in DeFi. They checked 13.4 million positions and found nothing worth funding. Turned the results into a free, open-source tool that stress-tests money ideas.",
-      es: "Di un mes a agentes de IA para encontrar una ventaja en DeFi. Revisaron 13,4 millones de posiciones y no encontraron nada en lo que valiera la pena invertir. Convertí los resultados en una herramienta gratuita y de código abierto que pone a prueba ideas para ganar dinero.",
+      en: "Gave AI agents one job: find an edge in DeFi. They did not find one. Turned what they learned into a free, open-source tool that stress-tests money ideas.",
+      es: "Di a unos agentes de IA una sola misión: encontrar una ventaja en DeFi. No la encontraron. Convertí lo aprendido en una herramienta gratuita y de código abierto que pone a prueba ideas para ganar dinero.",
     },
     gliquid: {
-      en: "In a highly technical market, we bet on speed and simplicity. GLIQUID automated the most frustrating parts of trading in one clear interface and returned around 90% of its fees to users. It grew organically to 5,000 users and $375M in trading volume in six months.",
-      es: "En un mercado muy t\u00E9cnico, apostamos por la velocidad y la sencillez. GLIQUID automatiz\u00F3 las partes m\u00E1s frustrantes del trading en una interfaz clara y devolvi\u00F3 alrededor del 90% de sus comisiones a los usuarios. Creci\u00F3 de forma org\u00E1nica hasta 5.000 usuarios y $375M en volumen de trading en seis meses.",
+      en: "In a highly technical market, we bet on speed and simplicity. GLIQUID automated the most frustrating parts of trading in one clear interface and returned around 90% of its fees to users. All of its growth was organic, in six months.",
+      es: "En un mercado muy técnico, apostamos por la velocidad y la sencillez. GLIQUID automatizó las partes más frustrantes del trading en una interfaz clara y devolvió alrededor del 90% de sus comisiones a los usuarios. Todo su crecimiento fue orgánico, en seis meses.",
     },
     "tierra-labs": {
-      en: "We stopped a social investing app with a 1,200-user waitlist because the unit economics did not work. We pivoted to an AI support agent (RAG) for blockchain projects, and Berachain gave us a $150,000 token grant.",
-      es: "Paramos una app de inversión social con 1.200 usuarios en lista de espera porque los números no salían. Pivotamos a un agente de soporte con IA (RAG) para proyectos blockchain, y Berachain nos dio un grant de $150,000 en tokens.",
+      en: "We stopped a social investing app with a 1,200-user waitlist because the unit economics did not work. We pivoted to an AI support agent (RAG) for blockchain projects, and Berachain backed it.",
+      es: "Paramos una app de inversión social con 1.200 usuarios en lista de espera porque los números no salían. Pivotamos a un agente de soporte con IA (RAG) para proyectos blockchain, y Berachain lo apoyó.",
     },
     "baile-das-piranhas": {
-      en: "Produced for artists in Spain's urban scene, such as Kaydy Cain and MDA. Made 'Baile Das Piranhas', a 9-track album with Brabo Dinovo and 12 guest artists, released by the label Honey Money. Reached around 200,000 streams across my full catalog, played club sets, and was a guest at a producer workshop in Madrid.",
-      es: "Produje para artistas de la escena urbana española como Kaydy Cain y MDA. Hice 'Baile Das Piranhas', un álbum de 9 canciones con Brabo Dinovo y 12 artistas invitados, que salió con el sello Honey Money. Llegué a unas 200.000 escuchas en todo mi catálogo, pinché en clubs y fui invitado a un workshop de productores en Madrid.",
+      en: "Produced for artists in Spain's urban scene, such as Kaydy Cain and MDA. Made 'Baile Das Piranhas', a 9-track album with Brabo Dinovo, released by the label Honey Money. Also a guest at a producer workshop in Madrid.",
+      es: "Produje para artistas de la escena urbana española como Kaydy Cain y MDA. Hice 'Baile Das Piranhas', un álbum de 9 canciones con Brabo Dinovo, que salió con el sello Honey Money. También fui invitado a un workshop de productores en Madrid.",
     },
     "equilibre-finance": {
-      en: "After a hack ended our previous project, we built an exchange to fix mercenary capital, the money that leaves as soon as the rewards stop. We signed 15 partners one by one before launch, and became the #1 exchange on KAVA with nearly $50M in deposits within two weeks.",
-      es: "Después de que un hackeo acabara con nuestro proyecto anterior, construimos un exchange para resolver el capital mercenario, el dinero que se va en cuanto se acaban los incentivos. Firmamos 15 partners uno a uno antes del lanzamiento y fuimos el exchange número 1 de KAVA, con casi $50M en depósitos en dos semanas.",
+      en: "After a hack ended our previous project, we built an exchange to fix mercenary capital, the money that leaves as soon as the rewards stop. We signed 15 partners one by one before launch, and became the #1 exchange on KAVA within two weeks.",
+      es: "Después de que un hackeo acabara con nuestro proyecto anterior, construimos un exchange para resolver el capital mercenario, el dinero que se va en cuanto se acaban los incentivos. Firmamos 15 partners uno a uno antes del lanzamiento y fuimos el exchange número 1 de KAVA en dos semanas.",
     },
     "hermes-defi": {
-      en: "I started it alone during the COVID lockdowns. A $55,000 pre-sale sold out in under 12 hours. We then raised $550,000 from investors including M6 and the Harmony Foundation, and grew to 17 people across 8 countries.",
-      es: "Lo empecé solo durante los confinamientos por COVID. Una preventa de $55,000 se agotó en menos de 12 horas. Después levantamos $550,000 de inversores como M6 y la Harmony Foundation, y crecimos hasta 17 personas en 8 países.",
+      en: "I started it alone during the COVID lockdowns. A $55,000 pre-sale sold out in under 12 hours. Investors such as M6 and the Harmony Foundation joined later, and the team grew across 8 countries.",
+      es: "Lo empecé solo durante los confinamientos por COVID. Una preventa de $55,000 se agotó en menos de 12 horas. Después entraron inversores como M6 y la Harmony Foundation, y el equipo creció por 8 países.",
     },
   },
 

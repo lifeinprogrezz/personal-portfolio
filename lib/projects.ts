@@ -54,7 +54,7 @@ export const projects: Project[] = [
       "/images/slop-or-real-main.png",
       "/images/slop-or-real-count.png"
     ],
-    caseStudyBlurb: "Gave AI agents one month to find an edge in DeFi. They checked 13.4 million positions and found nothing worth funding. Turned the results into a free, open-source tool that stress-tests money ideas.",
+    caseStudyBlurb: "Gave AI agents one job: find an edge in DeFi. They did not find one. Turned what they learned into a free, open-source tool that stress-tests money ideas.",
     caseStudyStats: [
       { value: "13.4M", label: "Positions Checked" },
       { value: "32", label: "Days of Research" },
@@ -79,7 +79,7 @@ export const projects: Project[] = [
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/2Dise%C3%B1o%20sin%20t%C3%ADtulo%20%281%29-kWJeJR9G23KCdkst3Q5gb8Mj071KBC.mp4",
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/3Dise%C3%B1o%20sin%20t%C3%ADtulo%20%285%29-AJV5B4D3xzkOA27BdZTCYeGaPEbWAK.mp4"
     ],
-    caseStudyBlurb: "In a highly technical market, we bet on speed and simplicity. GLIQUID automated the most frustrating parts of trading in one clear interface and returned around 90% of its fees to users. It grew organically to 5,000 users and $375M in trading volume in six months.",
+    caseStudyBlurb: "In a highly technical market, we bet on speed and simplicity. GLIQUID automated the most frustrating parts of trading in one clear interface and returned around 90% of its fees to users. All of its growth was organic, in six months.",
     caseStudyStats: [
       { value: "$375M", label: "Trading Volume" },
       { value: "~$600k", label: "Fees Generated" },
@@ -106,7 +106,7 @@ export const projects: Project[] = [
       "/images/tierra-laptop-2.png",
       "/images/tierra-laptop-3.png"
     ],
-    caseStudyBlurb: "We stopped a social investing app with a 1,200-user waitlist because the unit economics did not work. We pivoted to an AI support agent (RAG) for blockchain projects, and Berachain gave us a $150,000 token grant.",
+    caseStudyBlurb: "We stopped a social investing app with a 1,200-user waitlist because the unit economics did not work. We pivoted to an AI support agent (RAG) for blockchain projects, and Berachain backed it.",
     caseStudyStats: [
       { value: "$150k", label: "Token Grant (Berachain)" },
       { value: "2,000+", label: "Community Members" },
@@ -140,7 +140,7 @@ export const projects: Project[] = [
     year: "2026",
     productType: "AI Job Engine",
     description: "AI job engine that finds tech roles in Europe, scores them against a candidate's profile, and prepares each application. It helped me land my current job.",
-    brandColor: "#7C95A7",
+    brandColor: "#B9C4CD",
     logo: "/images/northgoing-logo.png",
     gallery: [],
     caseStudyBlurb: "AI job engine that finds tech roles in Europe, scores them against a candidate's profile, and prepares each application. It helped me land my current job.",
@@ -163,7 +163,7 @@ export const projects: Project[] = [
     brandColor: "#224ba0",
     logo: "/images/esade-electives-logo.png",
     gallery: [],
-    caseStudyBlurb: "Marketplace for MBA students to trade courses. 50 of 160 classmates signed up in 72 hours.",
+    caseStudyBlurb: "Marketplace for MBA students to trade courses. I tested the idea in the class WhatsApp group, built it in four days, and launched it with two messages.",
     caseStudyStats: [
       { value: "50/160", label: "Classmates in 72 Hours" },
       { value: "203", label: "Listings Posted" },
@@ -181,14 +181,14 @@ export const projects: Project[] = [
     year: "2022",
     productType: "Music Production",
     description: "A vibrant fusion of Brazilian funk and global sounds, Baile Das Piranhas captures the energy and spirit of street parties with infectious rhythms and bold production. Featuring collaborations with artists across multiple continents, this album pushes the boundaries of contemporary Latin music.",
-    brandColor: "#FFC400",
-    textColor: "#946200",
+    brandColor: "#8B5CF6",
+    textColor: "#7C3AED",
     logo: "/images/05shawty-logo.png",
     gallery: [
       "/images/baile-das-piranhas-main.jpg",
       "/images/baile-das-piranhas-back.jpg"
     ],
-    caseStudyBlurb: "Produced for artists in Spain's urban scene, such as Kaydy Cain and MDA. Made 'Baile Das Piranhas', a 9-track album with Brabo Dinovo and 12 guest artists, released by the label Honey Money. Reached around 200,000 streams across my full catalog, played club sets, and was a guest at a producer workshop in Madrid.",
+    caseStudyBlurb: "Produced for artists in Spain's urban scene, such as Kaydy Cain and MDA. Made 'Baile Das Piranhas', a 9-track album with Brabo Dinovo, released by the label Honey Money. Also a guest at a producer workshop in Madrid.",
     caseStudyStats: [
       { value: "~200k", label: "Streams (Full Catalog)" },
       { value: "12", label: "Guest Artists (Album)" },
@@ -209,7 +209,7 @@ export const projects: Project[] = [
     gallery: [
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/cursorful-video-1769447478333%20%28online-video-cutter.com%29-sVkQU6qlpNrvLNKLcgoFjrD6ee7PAx.mp4"
     ],
-    caseStudyBlurb: "After a hack ended our previous project, we built an exchange to fix mercenary capital, the money that leaves as soon as the rewards stop. We signed 15 partners one by one before launch, and became the #1 exchange on KAVA with nearly $50M in deposits within two weeks.",
+    caseStudyBlurb: "After a hack ended our previous project, we built an exchange to fix mercenary capital, the money that leaves as soon as the rewards stop. We signed 15 partners one by one before launch, and became the #1 exchange on KAVA within two weeks.",
     caseStudyStats: [
       { value: "~$50M", label: "Peak TVL" },
       { value: "$330k", label: "Protocol Revenue" },
@@ -231,7 +231,7 @@ export const projects: Project[] = [
       "/images/hermes-3.jpeg",
       "/images/hermes-1.jpeg"
     ],
-    caseStudyBlurb: "I started it alone during the COVID lockdowns. A $55,000 pre-sale sold out in under 12 hours. We then raised $550,000 from investors including M6 and the Harmony Foundation, and grew to 17 people across 8 countries.",
+    caseStudyBlurb: "I started it alone during the COVID lockdowns. A $55,000 pre-sale sold out in under 12 hours. Investors such as M6 and the Harmony Foundation joined later, and the team grew across 8 countries.",
     caseStudyStats: [
       { value: "$550K", label: "Private Round" },
       { value: "17", label: "Person Global Team" },
