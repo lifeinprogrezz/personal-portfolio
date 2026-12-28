@@ -462,7 +462,7 @@ function CaseStudyPageInner() {
                     href={source.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ color: project.brandColor }}
+                    style={{ color: project.textColor ?? project.brandColor }}
                     className="text-xs tracking-wider underline underline-offset-2 hover:opacity-80 transition-opacity"
                   >
                     {source.label}
@@ -506,7 +506,7 @@ function CaseStudyPageInner() {
                   <FadeInSection key={i} delay={0.05}>
                     <h2 className="text-xl md:text-2xl font-medium tracking-tight mt-12 mb-4">
                       {hasNumber && sectionNumber && (
-                        <span style={{ color: project.brandColor }}>{sectionNumber} </span>
+                        <span style={{ color: project.textColor ?? project.brandColor }}>{sectionNumber} </span>
                       )}
                       <span className="text-foreground">{headingText}</span>
                     </h2>
@@ -521,7 +521,7 @@ function CaseStudyPageInner() {
                 elements.push(
                   <FadeInSection key={i} delay={0.05}>
                     <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-6">
-                      {renderTextWithLinks(content, project.brandColor)}
+                      {renderTextWithLinks(content, project.textColor ?? project.brandColor)}
                     </p>
                   </FadeInSection>
                 )

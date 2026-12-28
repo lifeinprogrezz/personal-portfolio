@@ -12,6 +12,7 @@ export interface Project {
   productType: string
   description: string
   brandColor: string
+  textColor?: string // For links on white, when brandColor is too light to read
   logo: string
   gallery: string[]
   caseStudyBlurb: string
@@ -47,7 +48,7 @@ export const projects: Project[] = [
     year: "2026",
     productType: "Open-Source AI Tool",
     description: "I gave a team of AI agents one month to find an edge in DeFi. They checked 13.4 million positions, and I funded nothing. I turned the results into a free, open-source tool that tells AI agents how similar money ideas did when tested.",
-    brandColor: "#F04E3E",
+    brandColor: "#EE3F2A",
     logo: "/images/slop-or-real-logo.png",
     gallery: [
       "/images/slop-or-real-main.png",
@@ -139,7 +140,7 @@ export const projects: Project[] = [
     year: "2026",
     productType: "AI Job Engine",
     description: "AI job engine that finds tech roles in Europe, scores them against a candidate's profile, and prepares each application. It helped me land my current job.",
-    brandColor: "#1FD8B8",
+    brandColor: "#7C95A7",
     logo: "/images/northgoing-logo.png",
     gallery: [],
     caseStudyBlurb: "AI job engine that finds tech roles in Europe, scores them against a candidate's profile, and prepares each application. It helped me land my current job.",
@@ -159,7 +160,7 @@ export const projects: Project[] = [
     year: "2026",
     productType: "Student Marketplace",
     description: "Marketplace for MBA students to trade courses. 50 of 160 classmates signed up in 72 hours.",
-    brandColor: "#002E6E",
+    brandColor: "#224ba0",
     logo: "/images/esade-electives-logo.png",
     gallery: [],
     caseStudyBlurb: "Marketplace for MBA students to trade courses. 50 of 160 classmates signed up in 72 hours.",
@@ -180,8 +181,9 @@ export const projects: Project[] = [
     year: "2022",
     productType: "Music Production",
     description: "A vibrant fusion of Brazilian funk and global sounds, Baile Das Piranhas captures the energy and spirit of street parties with infectious rhythms and bold production. Featuring collaborations with artists across multiple continents, this album pushes the boundaries of contemporary Latin music.",
-    brandColor: "#1DBAD0",
-    logo: "/images/baile-05-logo.png",
+    brandColor: "#FFC400",
+    textColor: "#946200",
+    logo: "/images/05shawty-logo.png",
     gallery: [
       "/images/baile-das-piranhas-main.jpg",
       "/images/baile-das-piranhas-back.jpg"
