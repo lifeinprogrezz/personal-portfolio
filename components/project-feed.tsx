@@ -107,7 +107,6 @@ function ExpandedRightContent({ project, animationComplete }: { project: Project
               e.stopPropagation()
               try {
                 sessionStorage.setItem("portfolio-scroll-y", String(window.scrollY))
-                sessionStorage.setItem("portfolio-tab", project.category)
               } catch {}
             }}
             className="block w-full text-center py-2.5 text-xs tracking-wider text-background bg-foreground hover:opacity-80 transition-opacity cursor-pointer mb-5"
@@ -212,7 +211,6 @@ function MobileExpandedContent({ project, animationComplete }: { project: Projec
                 e.stopPropagation()
                 try {
                   sessionStorage.setItem("portfolio-scroll-y", String(window.scrollY))
-                sessionStorage.setItem("portfolio-tab", project.category)
                 } catch {}
               }}
               className="block w-full text-center py-3 text-xs tracking-wider text-background bg-foreground hover:opacity-80 transition-opacity cursor-pointer mb-4"
@@ -245,7 +243,8 @@ function MobileExpandedContent({ project, animationComplete }: { project: Projec
   )
 }
 
-export function ProjectFeed({ category }: { category: Project["category"] }) {
+// startOpen: cards take their full height at once, to land on the right one after a case study
+export function ProjectFeed({ category, startOpen = false }: { category: Project["category"]; startOpen?: boolean }) {
   // Use a Set to track multiple expanded projects simultaneously
   const [expandedProjectIds, setExpandedProjectIds] = useState<Set<string>>(new Set())
   const [visibleProjects, setVisibleProjects] = useState<Project[]>(() => projects.filter((p) => p.category === category))
@@ -379,6 +378,7 @@ export function ProjectFeed({ category }: { category: Project["category"] }) {
                 onMobileProjectTap={handleMobileProjectTap}
                 onOutOfView={handleOutOfView}
                 index={index}
+                startOpen={startOpen}
               />
             )
           })}
@@ -399,9 +399,10 @@ interface ProjectItemProps {
   onMobileProjectTap: (projectId: string) => void
   onOutOfView: (projectId: string) => void
   index: number
+  startOpen: boolean
 }
 
-function ProjectItem({ project, uniqueId, isExpanded, onProjectClick, onMobileProjectTap, onOutOfView, index }: ProjectItemProps) {
+function ProjectItem({ project, uniqueId, isExpanded, onProjectClick, onMobileProjectTap, onOutOfView, index, startOpen }: ProjectItemProps) {
   const [isVisible, setIsVisible] = useState(false)
   const [animationComplete, setAnimationComplete] = useState(false)
   const itemRef = useRef<HTMLDivElement>(null)
@@ -581,7 +582,7 @@ function ProjectItem({ project, uniqueId, isExpanded, onProjectClick, onMobilePr
       {/* ============================================= */}
       <motion.div
         className="hidden lg:block w-full overflow-x-hidden"
-        initial={{ opacity: 0, y: 40 }}
+        initial={{ opacity: 0, y: 40, ...(startOpen && { height: COLLAPSED_HEIGHT, marginBottom: 56 }) }}
         animate={{ 
           opacity: isVisible ? 1 : 0, 
           y: isVisible ? 0 : 40,

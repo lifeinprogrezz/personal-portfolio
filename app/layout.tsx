@@ -22,7 +22,6 @@ export const metadata: Metadata = {
     template: '%s | Roberto Quintero',
   },
   description: TAGLINE.join(' '),
-  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     siteName: 'Roberto Quintero',

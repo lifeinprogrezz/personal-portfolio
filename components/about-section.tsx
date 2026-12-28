@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { useRef, useState, useCallback, useEffect } from "react"
+import { useRef, useState, useCallback, useEffect, useSyncExternalStore } from "react"
 import { motion, useInView, AnimatePresence } from "framer-motion"
 import Image from "next/image"
 import { useLanguage } from "@/lib/language-context"
@@ -34,14 +34,15 @@ const stats = [
 // near the center and unfolds. On mobile it only fades in, like the cards.
 const unfoldTransition = { duration: 0.95, ease: [0.6, 0, 0.2, 1] as [number, number, number, number] }
 
+const noSubscription = () => () => {}
+
+// On a direct visit to /about the server has already drawn the page, so it does not unfold
 function useUnfold() {
-  // This tab only mounts after a click, so window always exists here
-  const [unfold] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)").matches
+  return useSyncExternalStore(
+    noSubscription,
+    () => window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)").matches,
+    () => false
   )
-  return unfold
 }
 
 function Unfold({
@@ -232,7 +233,7 @@ export function AboutSection() {
   const [hoveredStat, setHoveredStat] = useState<number | null>(null)
   const { language } = useLanguage()
   // How far the text starts toward the photo, without touching it
-  const [textShift] = useState(() => (typeof window !== "undefined" && window.innerWidth >= 1280 ? 120 : 40))
+  const textShift = useSyncExternalStore(noSubscription, () => (window.innerWidth >= 1280 ? 120 : 40), () => 40)
 
   return (
     <section

@@ -1,6 +1,7 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
+import { usePathname, useRouter } from "next/navigation"
 import { AnimatePresence, motion } from "framer-motion"
 import { Header } from "@/components/header"
 import { ProjectFeed } from "@/components/project-feed"
@@ -13,13 +14,32 @@ const pageTransition = {
   exit: { opacity: 0, y: -16, filter: "blur(4px)" },
 }
 
-export default function Home() {
-  const [activeTab, setActiveTab] = useState<"experience" | "projects" | "about">(() => {
-    // Go back to the tab that opened the case study
-    try {
-      return sessionStorage.getItem("portfolio-tab") === "project" ? "projects" : "experience"
-    } catch { return "experience" }
-  })
+const TAB_PATHS = { experience: "/", projects: "/projects", about: "/about" } as const
+type Tab = keyof typeof TAB_PATHS
+
+export function Home() {
+  // The address decides the tab, so each tab has a link, survives a reload and works with Back
+  const pathname = usePathname()
+  const router = useRouter()
+  const activeTab: Tab = pathname === "/projects" ? "projects" : pathname === "/about" ? "about" : "experience"
+
+  const openTab = (tab: Tab) => {
+    if (tab !== activeTab) router.push(TAB_PATHS[tab], { scroll: false })
+  }
+
+  // Have the other tabs ready, so a click answers at once
+  useEffect(() => {
+    Object.values(TAB_PATHS).forEach((path) => router.prefetch(path))
+  }, [router])
+
+  // Back and Forward between tabs also start at the top
+  const shownTabRef = useRef(activeTab)
+  useEffect(() => {
+    if (shownTabRef.current === activeTab) return
+    shownTabRef.current = activeTab
+    window.scrollTo({ top: 0, behavior: "instant" })
+  }, [activeTab])
+
   // Check if returning from a case study (skip curtain animation)
   const [returningFromCase] = useState(() => {
     try {
@@ -27,23 +47,29 @@ export default function Home() {
     } catch { return false }
   })
 
+  const [tabAtMount] = useState(activeTab)
+
   const [curtainPhase, setCurtainPhase] = useState<"closed" | "line" | "split" | "done">(
     returningFromCase ? "done" : "closed"
   )
 
   // Restore scroll position when returning from a case study
   useEffect(() => {
-    try {
-      const savedY = sessionStorage.getItem("portfolio-scroll-y")
-      if (savedY) {
-        const y = parseInt(savedY, 10)
+    const savedY = Number(sessionStorage.getItem("portfolio-scroll-y"))
+    if (!savedY) return
+    // The list grows as it is scrolled, so try until the page is long enough
+    const giveUpAt = performance.now() + 1500
+    let frameId = 0
+    const restore = () => {
+      window.scrollTo({ top: savedY, behavior: "instant" })
+      if (Math.abs(window.scrollY - savedY) > 2 && performance.now() < giveUpAt) {
+        frameId = requestAnimationFrame(restore)
+      } else {
         sessionStorage.removeItem("portfolio-scroll-y")
-        sessionStorage.removeItem("portfolio-tab")
-        requestAnimationFrame(() => {
-          window.scrollTo({ top: y, behavior: "instant" as ScrollBehavior })
-        })
       }
-    } catch {}
+    }
+    frameId = requestAnimationFrame(restore)
+    return () => cancelAnimationFrame(frameId)
   }, [])
 
   // Orchestrate curtain phases (skip if returning from case study)
@@ -105,7 +131,7 @@ export default function Home() {
           animate={{ opacity: isDone ? 1 : 0, y: isDone ? 0 : 12 }}
           transition={{ duration: 0.6, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
         >
-          <Header activeTab={activeTab} onTabChange={setActiveTab} />
+          <Header activeTab={activeTab} onTabChange={openTab} />
         </motion.div>
         <AnimatePresence mode="wait">
           {activeTab !== "about" && (
@@ -116,7 +142,10 @@ export default function Home() {
               exit={pageTransition.exit}
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             >
-              <ProjectFeed category={activeTab === "projects" ? "project" : "experience"} />
+              <ProjectFeed
+                category={activeTab === "projects" ? "project" : "experience"}
+                startOpen={returningFromCase && activeTab === tabAtMount}
+              />
             </motion.div>
           )}
           {activeTab === "about" && (

@@ -354,7 +354,7 @@ function CaseStudyPageInner() {
               if (window.history.length > 1) {
                 router.back()
               } else {
-                router.push("/")
+                router.push(project.category === "project" ? "/projects" : "/")
               }
             }}
             className="flex items-center gap-2 text-xs tracking-wider text-muted-foreground hover:text-foreground transition-colors cursor-pointer justify-self-start"

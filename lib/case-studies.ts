@@ -16,33 +16,6 @@ export interface CaseStudy {
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "slop-or-real",
-    dataSources: [{ label: "GitHub", url: "https://github.com/lifeinprogrezz/slop-or-real" }],
-    captions: {
-      "/images/slop-or-real-count.webp": "One Month in Numbers",
-      "/images/slop-or-real-team.webp": "How the Agents Worked",
-      "/images/slop-or-real-false-lead.webp": "The Best Lead Was False",
-      "/images/slop-or-real-main.webp": "Slop or real?",
-    },
-    sections: [
-      { type: "heading", content: "01 The Question" },
-      { type: "text", content: "X is full of posts about AI agents that turn $100 into thousands in one night. I spent years building exchanges, so I wanted to know if an agent could find a real edge in DeFi. I gave a team of AI agents one month and \u20ac786, and I set the rules." },
-      { type: "image", content: "/images/slop-or-real-count.webp" },
-      { type: "heading", content: "02 One Builds, Another Attacks" },
-      { type: "text", content: "I set the goal, chose what to follow, and made the final calls. The agents did most of the research and the code. One group built each idea, and a separate agent had one job: to attack the result. For the numbers that mattered most, I asked several models the same question without showing them the other answers." },
-      { type: "text", content: "Each main test had a pass rule, written before we saw the data. We logged 146 decisions and 66 corrections in 32 days." },
-      { type: "image", content: "/images/slop-or-real-team.webp" },
-      { type: "heading", content: "03 The Answer Was No" },
-      { type: "text", content: "The agents checked 13.4 million liquidity positions on Solana. The best lead looked real until the attacking agent found a fault in the data. The last idea made $159 in 48 hours on paper. With all costs and capital counted, a later test made $6 in two days on $10,000." },
-      { type: "image", content: "/images/slop-or-real-false-lead.webp" },
-      { type: "text", content: "I funded nothing. That was the most useful result of the month, and I [published the full story](https://github.com/lifeinprogrezz/slop-or-real/blob/main/docs/story.md)." },
-      { type: "heading", content: "04 From Research to Product" },
-      { type: "text", content: "A research file helps nobody if nobody reads it, so I turned it into a tool. [Slop or real?](https://slop-or-real.vercel.app) is a free, open-source MCP server. You tell your AI agent a money idea, and it answers with what happened when something like it was tested. It needs no login and no wallet." },
-      { type: "image", content: "/images/slop-or-real-main.webp" },
-      { type: "text", content: "I tested it the same way. On 37 real questions about ideas, blind AI graders preferred the answers with the tool by 41 votes to 14. It still failed my own rule, because two of those answers had a false statement and Claude alone had none. [Both results are public](https://github.com/lifeinprogrezz/slop-or-real/blob/main/docs/idea-exam.md)." },
-    ],
-  },
-  {
     slug: "gliquid",
     dataSources: [{ label: "DefiLlama", url: "https://defillama.com/protocol/gliquid" }],
     captions: {
