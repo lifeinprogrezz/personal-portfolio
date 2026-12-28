@@ -131,8 +131,8 @@ export const translations = {
       es: "Paramos una app de inversión social con 1.200 usuarios en lista de espera porque los números no salían. Pivotamos a un agente de soporte con IA (RAG) para proyectos blockchain, y Berachain nos dio un grant de $150,000 en tokens.",
     },
     "baile-das-piranhas": {
-      en: "Produced for artists in Spain's urban scene, such as Kaydy Cain, MDA, and West Dubai. Made 'Baile Das Piranhas', a 9-track album with Brabo Dinovo and 12 guest artists, released by the label Honey Money. Reached around 200,000 streams across my full catalog, played club sets, and was a guest at a producer workshop in Madrid.",
-      es: "Produje para artistas de la escena urbana española como Kaydy Cain, MDA y West Dubai. Hice 'Baile Das Piranhas', un álbum de 9 canciones con Brabo Dinovo y 12 artistas invitados, que salió con el sello Honey Money. Llegué a unas 200.000 escuchas en todo mi catálogo, pinché en clubs y fui invitado a un workshop de productores en Madrid.",
+      en: "Produced for artists in Spain's urban scene, such as Kaydy Cain and MDA. Made 'Baile Das Piranhas', a 9-track album with Brabo Dinovo and 12 guest artists, released by the label Honey Money. Reached around 200,000 streams across my full catalog, played club sets, and was a guest at a producer workshop in Madrid.",
+      es: "Produje para artistas de la escena urbana española como Kaydy Cain y MDA. Hice 'Baile Das Piranhas', un álbum de 9 canciones con Brabo Dinovo y 12 artistas invitados, que salió con el sello Honey Money. Llegué a unas 200.000 escuchas en todo mi catálogo, pinché en clubs y fui invitado a un workshop de productores en Madrid.",
     },
     "equilibre-finance": {
       en: "After a hack ended our previous project, we built an exchange to fix mercenary capital, the money that leaves as soon as the rewards stop. We signed 15 partners one by one before launch, and became the #1 exchange on KAVA with nearly $50M in deposits within two weeks.",
