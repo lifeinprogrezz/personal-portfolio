@@ -45,6 +45,48 @@ const approach: ApproachItem[] = [
   { number: "04", index: 3, color: brandColors.amber },
 ]
 
+// Same opening as the project cards: on desktop the page starts folded
+// near the center and unfolds. On mobile it only fades in, like the cards.
+const unfoldTransition = { duration: 0.95, ease: [0.6, 0, 0.2, 1] as [number, number, number, number] }
+
+function useUnfold() {
+  // This tab only mounts after a click, so window always exists here
+  const [unfold] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)").matches
+  )
+  return unfold
+}
+
+function Unfold({
+  children,
+  x = 0,
+  y = 0,
+  clip = false,
+  className = "",
+}: {
+  children: React.ReactNode
+  x?: number
+  y?: number
+  clip?: boolean
+  className?: string
+}) {
+  const unfold = useUnfold()
+
+  return (
+    <motion.div
+      className={className}
+      // The negative bottom inset keeps the dots under the photo visible
+      initial={unfold ? { x, y, ...(clip && { clipPath: "inset(0% 90% -40px 0%)" }) } : false}
+      animate={{ x: 0, y: 0, ...(clip && { clipPath: "inset(0% 0% -40px 0%)" }) }}
+      transition={unfoldTransition}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
 function AnimatedLine({ delay = 0 }: { delay?: number }) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-50px" })
@@ -55,8 +97,8 @@ function AnimatedLine({ delay = 0 }: { delay?: number }) {
       className="h-px bg-border"
       initial={{ scaleX: 0 }}
       animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
-      transition={{ duration: 1.6, ease: easeInOutCubic, delay }}
-      style={{ transformOrigin: "left" }}
+      transition={{ ...unfoldTransition, delay }}
+      style={{ transformOrigin: "center" }}
     />
   )
 }
@@ -71,14 +113,14 @@ function FadeInSection({
   className?: string
 }) {
   const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: "-80px" })
+  const isInView = useInView(ref, { once: true, margin: "50px" })
 
   return (
     <motion.div
       ref={ref}
       className={className}
-      initial={{ opacity: 0, y: 35, filter: "blur(3px)" }}
-      animate={isInView ? { opacity: 1, y: 0, filter: "blur(0px)" } : { opacity: 0, y: 35, filter: "blur(3px)" }}
+      initial={{ opacity: 0, y: 40 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
       transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1], delay }}
     >
       {children}
@@ -254,6 +296,8 @@ export function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null)
   const [hoveredStat, setHoveredStat] = useState<number | null>(null)
   const { language } = useLanguage()
+  // How far the text starts toward the photo, without touching it
+  const [textShift] = useState(() => (typeof window !== "undefined" && window.innerWidth >= 1280 ? 120 : 40))
 
   return (
     <section
@@ -264,7 +308,8 @@ export function AboutSection() {
       {/* Title + bio on the left, photo on the right, as one block */}
       <div className="px-6 md:px-12 pt-20 md:pt-24 pb-10 md:pb-12">
         <div className="flex flex-col lg:flex-row lg:items-stretch lg:justify-between gap-10 lg:gap-16">
-          <FadeInSection className="flex-1">
+          <Unfold className="flex-1" x={textShift}>
+          <FadeInSection className="h-full">
             <div className="flex h-full flex-col justify-center gap-8">
               <div>
                 <p className="text-xs tracking-widest text-muted-foreground mb-4">
@@ -289,20 +334,23 @@ export function AboutSection() {
               </div>
             </div>
           </FadeInSection>
+          </Unfold>
 
           {/* Photo carousel */}
-          <FadeInSection className="flex-shrink-0 lg:mt-[3px] lg:mb-[7px]" delay={0.2}>
-            <PhotoCarousel />
-          </FadeInSection>
+          <Unfold className="flex-shrink-0 lg:mt-[3px] lg:mb-[7px]" clip>
+            <FadeInSection className="h-full" delay={0.08}>
+              <PhotoCarousel />
+            </FadeInSection>
+          </Unfold>
         </div>
       </div>
 
       {/* Stats row - centered, large numbers, no color dots */}
-      <div className="px-6 md:px-12 pb-6 md:pb-12">
+      <Unfold className="px-6 md:px-12 pb-6 md:pb-12" y={-60}>
         <AnimatedLine />
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-px pt-10 pb-4">
           {stats.map((stat, i) => (
-            <FadeInSection key={i} delay={i * 0.1}>
+            <FadeInSection key={i} delay={i * 0.08}>
               <div
                 className="group cursor-default text-center"
                 onMouseEnter={() => setHoveredStat(i)}
@@ -325,10 +373,10 @@ export function AboutSection() {
             </FadeInSection>
           ))}
         </div>
-      </div>
+      </Unfold>
 
       {/* SoundCloud Widget */}
-      <div className="px-6 md:px-12 pb-12">
+      <Unfold className="px-6 md:px-12 pb-12" y={-120}>
         <AnimatedLine />
         <FadeInSection className="pt-10">
           <div className="mb-8">
@@ -351,10 +399,10 @@ export function AboutSection() {
             />
           </div>
         </FadeInSection>
-      </div>
+      </Unfold>
 
       {/* Contact */}
-      <div className="px-6 md:px-12 pb-12">
+      <Unfold className="px-6 md:px-12 pb-12" y={-180}>
         <AnimatedLine />
         <FadeInSection className="pt-10">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -383,7 +431,7 @@ export function AboutSection() {
             </motion.a>
           </div>
         </FadeInSection>
-      </div>
+      </Unfold>
 
       {/* Footer accent line with brand colors */}
       <div className="px-6 md:px-12 pb-12">
