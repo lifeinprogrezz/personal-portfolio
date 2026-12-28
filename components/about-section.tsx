@@ -166,9 +166,9 @@ function PhotoCarousel() {
   const currentCaption = translations.photoCaptions[aboutPhotos[currentIndex].captionKey]?.[language] ?? aboutPhotos[currentIndex].captionKey
 
   return (
-    <div className="w-full lg:w-72 relative group">
+    <div className="w-full lg:w-[24rem] xl:w-[30rem] 2xl:w-[36rem] relative group">
       {/* Image container */}
-      <div className="relative h-80 overflow-hidden cursor-pointer" onClick={goToNext}>
+      <div className="relative h-96 lg:h-[28rem] xl:h-[34rem] 2xl:h-[38rem] overflow-hidden cursor-pointer" onClick={goToNext}>
         <AnimatePresence initial={false} custom={direction} mode="popLayout">
           <motion.div
             key={currentIndex}
@@ -191,7 +191,7 @@ function PhotoCarousel() {
                 fill
                 className="object-cover"
                 style={{ objectPosition: aboutPhotos[currentIndex].position }}
-                sizes="(max-width: 1024px) 100vw, 288px"
+                sizes="(max-width: 1024px) 100vw, 576px"
                 priority={currentIndex === 0}
               />
             </motion.div>
@@ -240,7 +240,7 @@ function PhotoCarousel() {
               className="h-px transition-all duration-300"
               style={{
                 width: i === currentIndex ? "16px" : "8px",
-                backgroundColor: i === currentIndex ? "#818CF8" : "rgba(255,255,255,0.2)",
+                backgroundColor: i === currentIndex ? "#818CF8" : "rgba(0,0,0,0.2)",
               }}
             />
           </button>
@@ -261,47 +261,32 @@ export function AboutSection() {
       ref={sectionRef}
       className="relative bg-background"
     >
-      {/* Section header */}
-      <div className="px-6 md:px-12 pt-20 pb-6 md:pt-24 md:pb-16">
-        <FadeInSection>
-          <div className="flex items-start justify-between">
-            <div>
-              <p className="text-xs tracking-widest text-muted-foreground mb-4">
-                {translations.about.sectionLabel[language]}
-              </p>
-          <h2 className="text-4xl md:text-5xl font-medium text-foreground leading-tight tracking-tight text-balance max-w-2xl">
-            {TAGLINE.map((tag, i) => (
-              <React.Fragment key={i}>
-                <span className="whitespace-nowrap" style={{ color: ["#5EEAD4", undefined, "#818CF8", "#D946EF"][i] }}>{tag}</span>{" "}
-              </React.Fragment>
-            ))}
-          </h2>
-            </div>
-            <p className="text-xs tracking-wider text-muted-foreground mt-2 hidden lg:block">
-              05
-            </p>
-          </div>
-        </FadeInSection>
-      </div>
-
-      {/* Bio + Photo grid */}
-      <div className="px-6 md:px-12">
-        <AnimatedLine />
-        <div className="flex flex-col lg:flex-row lg:items-center gap-10 py-4 md:py-8">
-          {/* Bio text */}
-          <FadeInSection className="flex-1" delay={0.1}>
-            <div className="max-w-lg">
-              <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                {translations.about.bio1[language]}
-              </p>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                {translations.about.bio2[language]}
-              </p>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {translations.about.bio3[language]}{" "}
-                <a href="https://rankings.ft.com/rankings/3006/mba-2026" target="_blank" rel="noopener noreferrer" className="underline hover:opacity-70 transition-opacity" style={{ color: "#818CF8" }}>ESADE</a>
-                {translations.about.bio3End[language]}
-              </p>
+      {/* Title + bio on the left, photo on the right, as one block */}
+      <div className="px-6 md:px-12 pt-20 md:pt-24 pb-10 md:pb-12">
+        <div className="flex flex-col lg:flex-row lg:items-stretch lg:justify-between gap-10 lg:gap-16">
+          <FadeInSection className="flex-1">
+            <div className="flex h-full flex-col justify-between gap-10">
+              <div>
+                <p className="text-xs tracking-widest text-muted-foreground mb-4">
+                  {translations.about.sectionLabel[language]}
+                </p>
+                <h2 className="text-4xl md:text-5xl xl:text-7xl 2xl:text-8xl font-medium text-foreground leading-tight tracking-tight text-balance max-w-5xl">
+                  {TAGLINE.map((tag, i) => (
+                    <React.Fragment key={i}>
+                      <span className="whitespace-nowrap" style={{ color: ["#5EEAD4", undefined, "#818CF8", "#D946EF"][i] }}>{tag}</span>{" "}
+                    </React.Fragment>
+                  ))}
+                </h2>
+              </div>
+              <div className="max-w-2xl 2xl:max-w-4xl space-y-5 text-base md:text-lg xl:text-xl 2xl:text-2xl leading-relaxed 2xl:leading-relaxed text-muted-foreground">
+                <p className="text-foreground">{translations.about.bio1[language]}</p>
+                <p>{translations.about.bio2[language]}</p>
+                <p>
+                  {translations.about.bio3[language]}{" "}
+                  <a href="https://rankings.ft.com/rankings/3006/mba-2026" target="_blank" rel="noopener noreferrer" className="underline hover:opacity-70 transition-opacity" style={{ color: "#818CF8" }}>ESADE</a>
+                  {translations.about.bio3End[language]}
+                </p>
+              </div>
             </div>
           </FadeInSection>
 
@@ -315,7 +300,7 @@ export function AboutSection() {
       {/* Stats row - centered, large numbers, no color dots */}
       <div className="px-6 md:px-12 pb-6 md:pb-12">
         <AnimatedLine />
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-px pt-10 sm:pt-16 pb-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-px pt-10 pb-4">
           {stats.map((stat, i) => (
             <FadeInSection key={i} delay={i * 0.1}>
               <div
@@ -343,7 +328,7 @@ export function AboutSection() {
       </div>
 
       {/* SoundCloud Widget */}
-      <div className="px-6 md:px-12 pb-16">
+      <div className="px-6 md:px-12 pb-12">
         <AnimatedLine />
         <FadeInSection className="pt-10">
           <div className="mb-8">
@@ -369,7 +354,7 @@ export function AboutSection() {
       </div>
 
       {/* Contact */}
-      <div className="px-6 md:px-12 pb-16">
+      <div className="px-6 md:px-12 pb-12">
         <AnimatedLine />
         <FadeInSection className="pt-10">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
