@@ -21,12 +21,12 @@ export const translations = {
       es: "y ahora trabajo en producto en Kintai, una fintech que financia a empresas.",
     },
   bio2: {
-      en: "Before this I was a founder. I started four companies in crypto and AI. Two of them lost their market when a bridge we didn't run got hacked, and both times we built the next one.",
-      es: "Antes fui fundador. Monté cuatro empresas de cripto e IA. Dos perdieron su mercado cuando hackearon un bridge que no era nuestro, y las dos veces construimos la siguiente.",
+      en: "Before that I founded four companies in crypto and AI. That is where I learned to do a bit of everything: talk to users, design the product, sell it, and raise the money.",
+      es: "Antes fundé cuatro empresas de cripto e IA. Ahí aprendí a hacer un poco de todo: hablar con usuarios, diseñar el producto, venderlo y levantar el dinero.",
     },
     bio3: {
-      en: "Now I build most things with AI agents. One project helped me land my job. Another one looked for an edge in DeFi and told me there was none. When I'm not building, I make music as 05shawty.",
-      es: "Ahora construyo casi todo con agentes de IA. Un proyecto me ayudó a conseguir mi trabajo. Otro buscó una ventaja en DeFi y me dijo que no la había. Cuando no estoy construyendo, hago música como 05shawty.",
+      en: "Outside work I build my own projects with AI agents and make music as 05shawty.",
+      es: "Fuera del trabajo construyo mis propios proyectos con agentes de IA y hago música como 05shawty.",
     },
     stats: {
       onChainVolume: { en: "ON-CHAIN VOLUME", es: "VOLUMEN ON-CHAIN" },
