@@ -1,6 +1,6 @@
 "use client"
 
-import React, { createContext, useContext, useState, useCallback, useEffect } from "react"
+import React, { createContext, useContext, useCallback, useSyncExternalStore } from "react"
 
 export type Language = "en" | "es"
 
@@ -16,23 +16,27 @@ const LanguageContext = createContext<LanguageContextType>({
   t: (en: string) => en,
 })
 
-function getInitialLanguage(): Language {
-  if (typeof window !== "undefined") {
-    const stored = localStorage.getItem("portfolio-lang")
-    if (stored === "en" || stored === "es") return stored
+const STORAGE_KEY = "portfolio-lang"
+const listeners = new Set<() => void>()
+
+function subscribe(listener: () => void) {
+  listeners.add(listener)
+  return () => {
+    listeners.delete(listener)
   }
-  return "en"
+}
+
+function getStoredLanguage(): Language {
+  return localStorage.getItem(STORAGE_KEY) === "es" ? "es" : "en"
 }
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguage] = useState<Language>(getInitialLanguage)
-
-  useEffect(() => {
-    localStorage.setItem("portfolio-lang", language)
-  }, [language])
+  // The server always renders English, so the first client render must match it
+  const language = useSyncExternalStore<Language>(subscribe, getStoredLanguage, () => "en")
 
   const toggleLanguage = useCallback(() => {
-    setLanguage((prev) => (prev === "en" ? "es" : "en"))
+    localStorage.setItem(STORAGE_KEY, getStoredLanguage() === "en" ? "es" : "en")
+    listeners.forEach((listener) => listener())
   }, [])
 
   const t = useCallback(
