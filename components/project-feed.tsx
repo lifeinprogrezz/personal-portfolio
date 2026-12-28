@@ -243,9 +243,33 @@ function MobileExpandedContent({ project, animationComplete }: { project: Projec
 export function ProjectFeed({ category }: { category: Project["category"] }) {
   // Use a Set to track multiple expanded projects simultaneously
   const [expandedProjectIds, setExpandedProjectIds] = useState<Set<string>>(new Set())
-  const visibleProjects = projects.filter((p) => p.category === category)
+  const [visibleProjects, setVisibleProjects] = useState<Project[]>(() => projects.filter((p) => p.category === category))
   // Track which projects have been collapsed due to scrolling out of view
   const collapsedByScrollRef = useRef<Set<string>>(new Set())
+  const observerRef = useRef<HTMLDivElement>(null)
+
+  // Infinite scroll - duplicate projects when reaching the end
+  const loadMore = useCallback(() => {
+    setVisibleProjects((prev) => [...prev, ...projects.filter((p) => p.category === category)])
+  }, [category])
+
+  // Intersection observer for infinite scroll
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          loadMore()
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    if (observerRef.current) {
+      observer.observe(observerRef.current)
+    }
+
+    return () => observer.disconnect()
+  }, [loadMore])
 
   // Handle collapsing projects when they scroll completely out of view (desktop only)
   const handleOutOfView = useCallback((projectId: string) => {
@@ -346,6 +370,9 @@ export function ProjectFeed({ category }: { category: Project["category"] }) {
               />
             )
           })}
+
+          {/* Load more trigger */}
+          <div ref={observerRef} className="h-4" />
         </div>
       </div>
     </LayoutGroup>

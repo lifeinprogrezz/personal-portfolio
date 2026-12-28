@@ -136,7 +136,7 @@ export const projects: Project[] = [
     year: "2026",
     productType: "AI Job Engine",
     description: "AI job engine that finds tech roles in Europe, scores them against a candidate's profile, and prepares each application. It helped me land my current job.",
-    brandColor: "#2F6B4F",
+    brandColor: "#3CB4FF",
     logo: "/images/northgoing-logo.png",
     gallery: [],
     caseStudyBlurb: "AI job engine that finds tech roles in Europe, scores them against a candidate's profile, and prepares each application. It helped me land my current job.",
@@ -149,7 +149,7 @@ export const projects: Project[] = [
   {
     id: "esade-electives",
     category: "project",
-    title: "Esade Electives Board",
+    title: "ESADE Electives Board",
     location: "BUILDER",
     year: "2026",
     productType: "Student Marketplace",
