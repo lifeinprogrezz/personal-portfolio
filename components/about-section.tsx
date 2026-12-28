@@ -292,15 +292,15 @@ export function AboutSection() {
           <FadeInSection className="flex-1" delay={0.1}>
             <div className="max-w-lg">
               <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                {translations.about.bio1[language]}{" "}
-                <a href="https://rankings.ft.com/rankings/3006/mba-2026" target="_blank" rel="noopener noreferrer" className="underline hover:opacity-70 transition-opacity" style={{ color: "#818CF8" }}>ESADE</a>{" "}
-                {translations.about.bio1End[language]}
+                {translations.about.bio1[language]}
               </p>
               <p className="text-sm text-muted-foreground leading-relaxed mb-6">
                 {translations.about.bio2[language]}
               </p>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                {translations.about.bio3[language]}
+                {translations.about.bio3[language]}{" "}
+                <a href="https://rankings.ft.com/rankings/3006/mba-2026" target="_blank" rel="noopener noreferrer" className="underline hover:opacity-70 transition-opacity" style={{ color: "#818CF8" }}>ESADE</a>
+                {translations.about.bio3End[language]}
               </p>
             </div>
           </FadeInSection>

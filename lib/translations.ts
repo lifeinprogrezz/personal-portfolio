@@ -12,21 +12,21 @@ export const translations = {
   // About Section
   about: {
     sectionLabel: { en: "ABOUT", es: "SOBRE M\u00CD" },
-  bio1: {
-      en: "I'm from Galicia and I live in Barcelona. I did my MBA at",
-      es: "Soy de Galicia y vivo en Barcelona. Hice el MBA en",
+    bio1: {
+      en: "I dig into niche things until I find an idea worth building. Then I give it a shape people get. Sometimes it's a product, sometimes it's a record.",
+      es: "Escarbo en cosas de nicho hasta que encuentro una idea que merece la pena. Luego le doy una forma que la gente entienda. A veces es un producto, a veces es un disco.",
     },
-  bio1End: {
-      en: "and now I work in product at Kintai, a fintech that lends to companies.",
-      es: "y ahora trabajo en producto en Kintai, una fintech que financia a empresas.",
+    bio3End: {
+      en: " MBA. Always in progrezz.",
+      es: ". Always in progrezz.",
     },
-  bio2: {
-      en: "Before that I founded four companies in crypto and AI. That is where I learned to do a bit of everything: talk to users, design the product, sell it, and raise the money.",
-      es: "Antes fundé cuatro empresas de cripto e IA. Ahí aprendí a hacer un poco de todo: hablar con usuarios, diseñar el producto, venderlo y levantar el dinero.",
+    bio2: {
+      en: "I've done it four times as a founder, and as 05shawty in music. Now I do it in product at Kintai.",
+      es: "Lo he hecho cuatro veces como fundador, y en la música como 05shawty. Ahora lo hago en producto en Kintai.",
     },
     bio3: {
-      en: "Outside work I build my own projects with AI agents and make music as 05shawty.",
-      es: "Fuera del trabajo construyo mis propios proyectos con agentes de IA y hago música como 05shawty.",
+      en: "Galician in Barcelona.",
+      es: "Gallego en Barcelona. MBA en",
     },
     stats: {
       onChainVolume: { en: "ON-CHAIN VOLUME", es: "VOLUMEN ON-CHAIN" },
