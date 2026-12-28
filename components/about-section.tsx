@@ -293,7 +293,7 @@ export function AboutSection() {
             <div className="max-w-lg">
               <p className="text-sm text-muted-foreground leading-relaxed mb-6">
                 {translations.about.bio1[language]}{" "}
-                <a href="https://rankings.ft.com/rankings/3006/mba-2026" target="_blank" rel="noopener noreferrer" className="underline hover:opacity-70 transition-opacity" style={{ color: "#818CF8" }}>ESADE</a>{" "}
+                <a href="https://rankings.ft.com/rankings/3006/mba-2026" target="_blank" rel="noopener noreferrer" className="underline hover:opacity-70 transition-opacity" style={{ color: "#818CF8" }}>Esade</a>{" "}
                 {translations.about.bio1End[language]}
               </p>
               <p className="text-sm text-muted-foreground leading-relaxed mb-6">

@@ -149,7 +149,7 @@ export const projects: Project[] = [
   {
     id: "esade-electives",
     category: "project",
-    title: "ESADE Electives Board",
+    title: "Esade Electives Board",
     location: "BUILDER",
     year: "2026",
     productType: "Student Marketplace",
@@ -180,7 +180,7 @@ export const projects: Project[] = [
       "/images/baile-das-piranhas-main.jpg",
       "/images/baile-das-piranhas-back.jpg"
     ],
-    caseStudyBlurb: "Produced three EPs and 'Baile Das Piranhas', a 9-track album with Brabo Dinovo, released by the label Honey Money. The album features 12 guest artists, including Kaydy Cain and MDA. Reached around 200,000 streams across my full catalog, played club sets, and was a guest at a producer workshop in Madrid.",
+    caseStudyBlurb: "Produced for artists in Spain's urban scene, such as Kaydy Cain, MDA, and West Dubai. Made 'Baile Das Piranhas', a 9-track album with Brabo Dinovo and 12 guest artists, released by the label Honey Money. Reached around 200,000 streams across my full catalog, played club sets, and was a guest at a producer workshop in Madrid.",
     caseStudyStats: [
       { value: "~200k", label: "Streams (Full Catalog)" },
       { value: "12", label: "Guest Artists (Album)" },
