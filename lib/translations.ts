@@ -13,24 +13,24 @@ export const translations = {
   about: {
     sectionLabel: { en: "ABOUT", es: "SOBRE M\u00CD" },
   bio1: {
-    en: "Originally from Galicia and now based in Barcelona, I spent my first years in the trenches of early-stage startups as a founder. I am finishing an MBA at",
-    es: "Originario de Galicia y actualmente en Barcelona, pasé mis primeros años en las trincheras de startups en fase inicial, como fundador. Estoy terminando un MBA en",
-  },
+      en: "I'm from Galicia and I live in Barcelona. I'm finishing my MBA at",
+      es: "Soy de Galicia y vivo en Barcelona. Estoy terminando el MBA en",
+    },
   bio1End: {
-    en: "to add market view and structure to the skills I built by instinct. Today I bring both to fintech, and I build with AI agents every day.",
-    es: "para sumar visión de mercado y estructura a lo que aprendí por instinto. Hoy llevo las dos cosas al fintech, y construyo con agentes de IA todos los días.",
-  },
+      en: "while I work in product at Kintai, a fintech that lends to companies.",
+      es: "mientras trabajo en producto en Kintai, una fintech que financia a empresas.",
+    },
   bio2: {
-    en: "I founded four companies before this. I led a team of 17 people across 8 countries, and two of my products lost their market to bridge hacks that we did not cause. What drives me has not changed: keep things moving forward.",
-      es: "Antes de esto fundé cuatro empresas. Lideré un equipo de 17 personas en 8 países, y dos de mis productos perdieron su mercado por hackeos de bridges que no causamos nosotros. Lo que me mueve no ha cambiado: que las cosas sigan avanzando.",
+      en: "Before this I was a founder. I started four companies in crypto and AI. Two of them lost their market when a bridge we didn't run got hacked, and both times we built the next one.",
+      es: "Antes fui fundador. Monté cuatro empresas de cripto e IA. Dos perdieron su mercado cuando hackearon un bridge que no era nuestro, y las dos veces construimos la siguiente.",
     },
     bio3: {
-      en: "I work best between engineering and the end user. I talk to the people who use the product, ship a first version fast, and check what they really do with it. My goal is to turn a raw idea into something people keep using.",
-      es: "Donde mejor trabajo es entre la ingeniería y el usuario final. Hablo con la gente que usa el producto, lanzo rápido una primera versión y miro qué hacen de verdad con ella. Mi objetivo es convertir una idea en bruto en algo que la gente siga usando.",
+      en: "Now I build most things with AI agents. One project helped me land my job. Another one looked for an edge in DeFi and told me there was none. When I'm not building, I make music as 05shawty.",
+      es: "Ahora construyo casi todo con agentes de IA. Un proyecto me ayudó a conseguir mi trabajo. Otro buscó una ventaja en DeFi y me dijo que no la había. Cuando no estoy construyendo, hago música como 05shawty.",
     },
     stats: {
       onChainVolume: { en: "ON-CHAIN VOLUME", es: "VOLUMEN ON-CHAIN" },
-      capitalSecured: { en: "CAPITAL SECURED", es: "CAPITAL ASEGURADO" },
+      capitalSecured: { en: "CAPITAL & GRANTS", es: "CAPITAL Y GRANTS" },
       revenueGenerated: { en: "REVENUE GENERATED", es: "INGRESOS GENERADOS" },
     },
     howIWork: { en: "HOW I WORK", es: "C\u00D3MO TRABAJO" },
