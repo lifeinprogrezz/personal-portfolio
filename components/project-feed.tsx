@@ -728,7 +728,7 @@ function ProjectItem({ project, uniqueId, isExpanded, onProjectClick, onMobilePr
               {/* Title */}
               <motion.h2
                 layoutId={`title-${uniqueId}`}
-                className={`font-medium text-foreground mb-1 whitespace-nowrap ${isExpanded ? "text-left" : "text-right"}`}
+                className={`font-medium text-foreground mb-1 ${isExpanded ? "whitespace-nowrap text-left" : "text-right"}`}
                 style={{ width: "100%" }}
                 animate={{
                   fontSize: isExpanded ? "1.25rem" : "1.125rem",

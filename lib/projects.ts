@@ -159,7 +159,7 @@ export const projects: Project[] = [
     gallery: [],
     caseStudyBlurb: "Marketplace for MBA students to trade courses. 50 of 160 classmates signed up in 72 hours.",
     caseStudyStats: [
-      { value: "50 of 160", label: "Classmates in 72 Hours" },
+      { value: "50/160", label: "Classmates in 72 Hours" },
       { value: "203", label: "Listings Posted" },
     ],
     caseStudySlug: "esade-electives",
