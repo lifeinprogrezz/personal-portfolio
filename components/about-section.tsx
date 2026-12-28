@@ -5,6 +5,7 @@ import { useRef, useState, useCallback, useEffect } from "react"
 import { motion, useInView, AnimatePresence } from "framer-motion"
 import Image from "next/image"
 import { useLanguage } from "@/lib/language-context"
+import { TAGLINE } from "@/lib/tagline"
 import { translations } from "@/lib/translations"
 
 const aboutPhotos = [
@@ -269,12 +270,11 @@ export function AboutSection() {
                 {translations.about.sectionLabel[language]}
               </p>
           <h2 className="text-4xl md:text-5xl font-medium text-foreground leading-tight tracking-tight text-balance max-w-2xl">
-            {translations.about.heading.prefix[language]}
-            <span style={{ color: "#5EEAD4" }}>{translations.about.heading.accentOne[language]}</span>
-            {translations.about.heading.middle[language]}
-            <span style={{ color: "#818CF8" }}>{translations.about.heading.accentTwo[language]}</span>
-            {translations.about.heading.suffix[language]}
-            <span style={{ color: "#D946EF" }}>{translations.about.heading.accentThree[language]}</span>
+            {TAGLINE.map((tag, i) => (
+              <React.Fragment key={i}>
+                <span className="whitespace-nowrap" style={{ color: ["#5EEAD4", undefined, "#818CF8", "#D946EF"][i] }}>{tag}</span>{" "}
+              </React.Fragment>
+            ))}
           </h2>
             </div>
             <p className="text-xs tracking-wider text-muted-foreground mt-2 hidden lg:block">
@@ -293,7 +293,7 @@ export function AboutSection() {
             <div className="max-w-lg">
               <p className="text-sm text-muted-foreground leading-relaxed mb-6">
                 {translations.about.bio1[language]}{" "}
-                <a href="https://rankings.ft.com/rankings/3006/mba-2026" target="_blank" rel="noopener noreferrer" className="underline hover:opacity-70 transition-opacity" style={{ color: "#818CF8" }}>Esade</a>{" "}
+                <a href="https://rankings.ft.com/rankings/3006/mba-2026" target="_blank" rel="noopener noreferrer" className="underline hover:opacity-70 transition-opacity" style={{ color: "#818CF8" }}>ESADE</a>{" "}
                 {translations.about.bio1End[language]}
               </p>
               <p className="text-sm text-muted-foreground leading-relaxed mb-6">

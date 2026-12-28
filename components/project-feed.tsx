@@ -4,15 +4,17 @@ import React from "react"
 import { useState, useEffect, useRef, useCallback } from "react"
 import VideoPlayer from "@/components/video-player"
 import { projects, Project } from "@/lib/projects"
-import { motion, AnimatePresence, LayoutGroup } from "framer-motion"
+import { motion, AnimatePresence, frame, cancelFrame, cubicBezier } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
 import { useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
 
 
-// Custom easing for heavy, smooth animations
-const easeInOutCubic = [0.65, 0, 0.35, 1]
+// One curve and one duration for the whole expand gesture: card, columns and scroll move together
+const easeInOutCubic = [0.6, 0, 0.2, 1] as const
+const EXPAND_DURATION = 0.95
+const expandTransition = { duration: EXPAND_DURATION, ease: easeInOutCubic }
 
 // Helper to detect if a gallery item is a video
 const isVideo = (src: string) => {
@@ -23,6 +25,7 @@ const isVideo = (src: string) => {
 // Fixed dimensions for stable layout - no resizing ever (DESKTOP ONLY)
 const COLLAPSED_HEIGHT = 465
 const EXPANDED_HEIGHT = 671
+const EXPANDED_MARGIN = 32
 
 // Sub-components that use hooks (useLanguage) - extracted to avoid conditional hook calls
 function ExpandedYearProduct({ project, isExpanded, animationComplete }: { project: Project; isExpanded: boolean; animationComplete: boolean }) {
@@ -89,7 +92,7 @@ function ExpandedRightContent({ project, animationComplete }: { project: Project
             onClick={(e) => e.stopPropagation()}
             className="block w-full text-center py-2.5 text-xs tracking-wider text-background bg-foreground hover:opacity-80 transition-opacity cursor-pointer mb-5"
           >
-            {translations.projectFeed.openLink[language]}
+            {translations.projectFeed[project.linkIsPost ? "openPost" : "openLink"][language]}
           </a>
         ) : project.hasFullCaseStudy === false ? (
           <div className="block w-full text-center py-2.5 text-xs tracking-wider text-background bg-foreground mb-5">
@@ -194,7 +197,7 @@ function MobileExpandedContent({ project, animationComplete }: { project: Projec
             onClick={(e) => e.stopPropagation()}
             className="block w-full text-center py-3 text-xs tracking-wider text-background bg-foreground hover:opacity-80 transition-opacity cursor-pointer mb-4"
           >
-            {translations.projectFeed.openLink[language]}
+            {translations.projectFeed[project.linkIsPost ? "openPost" : "openLink"][language]}
           </a>
         ) : project.hasFullCaseStudy === false ? (
             <div className="block w-full text-center py-3 text-xs tracking-wider text-background bg-foreground mb-4">
@@ -284,29 +287,52 @@ export function ProjectFeed({ category }: { category: Project["category"] }) {
     })
   }, [])
 
-  // Custom smooth scroll function for better control over duration and easing
-  const smoothScrollTo = (targetY: number, duration: number) => {
-    const startY = window.scrollY
-    const difference = targetY - startY
+  // Carry the card to the middle of the screen while it grows. Each frame reads where the card
+  // really is, so nothing that changes height above it can make the page jump.
+  const stopCenteringRef = useRef<() => void>(() => {})
+  useEffect(() => () => stopCenteringRef.current(), [])
+
+  const centerWhileExpanding = (element: HTMLDivElement) => {
+    stopCenteringRef.current()
+
+    const ease = cubicBezier(...easeInOutCubic)
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const duration = reduceMotion ? 0 : EXPAND_DURATION * 1000
+    const cardCenter = () => {
+      const rect = element.getBoundingClientRect()
+      return rect.top + rect.height / 2
+    }
+    const startCenter = cardCenter()
+    // The first card cannot go lower than the top of the page allows
+    const finalPageCenter = element.getBoundingClientRect().top + window.scrollY + EXPANDED_MARGIN + EXPANDED_HEIGHT / 2
+    const endCenter = Math.min(window.innerHeight / 2, finalPageCenter)
     const startTime = performance.now()
+    const root = document.documentElement
+    root.style.overflowAnchor = "none"
 
-    const easeOutQuint = (t: number): number => {
-      return 1 - Math.pow(1 - t, 5)
+    let stillFrames = 0
+    const step = () => {
+      const progress = duration ? Math.min((performance.now() - startTime) / duration, 1) : 1
+      const wanted = startCenter + (endCenter - startCenter) * ease(progress)
+      const correction = cardCenter() - wanted
+      window.scrollBy({ top: correction, behavior: "instant" as ScrollBehavior })
+      // An open card above may still be closing: hold the center until the page is still
+      if (progress === 1) stillFrames = Math.abs(correction) < 1 ? stillFrames + 1 : 0
+      if (stillFrames > 15 || performance.now() - startTime > duration + 2000) stop()
     }
-
-    const animateScroll = (currentTime: number) => {
-      const elapsed = currentTime - startTime
-      const progress = Math.min(elapsed / duration, 1)
-      const easedProgress = easeOutQuint(progress)
-      
-      window.scrollTo(0, startY + difference * easedProgress)
-      
-      if (progress < 1) {
-        requestAnimationFrame(animateScroll)
-      }
+    const stop = () => {
+      cancelFrame(step)
+      root.style.overflowAnchor = ""
+      window.removeEventListener("wheel", stop)
+      window.removeEventListener("touchstart", stop)
+      window.removeEventListener("keydown", stop)
     }
-
-    requestAnimationFrame(animateScroll)
+    // The visitor always wins over the animation
+    window.addEventListener("wheel", stop, { passive: true })
+    window.addEventListener("touchstart", stop, { passive: true })
+    window.addEventListener("keydown", stop)
+    stopCenteringRef.current = stop
+    frame.postRender(step, true)
   }
 
   // Desktop click handler
@@ -322,19 +348,7 @@ export function ProjectFeed({ category }: { category: Project["category"] }) {
       return newSet
     })
     
-    if (element) {
-      // Wait for framer-motion height/margin animation to fully settle (0.6s duration)
-      // then read the FINAL position and scroll to center the card
-      setTimeout(() => {
-        const viewportHeight = window.innerHeight
-        const rect = element.getBoundingClientRect()
-        const currentScrollY = window.scrollY
-        const elementTopAbsolute = rect.top + currentScrollY
-        const expandedContentCenter = elementTopAbsolute + (EXPANDED_HEIGHT / 2)
-        const targetScrollY = expandedContentCenter - (viewportHeight / 2)
-        smoothScrollTo(Math.max(0, targetScrollY), 2000)
-      }, 650)
-    }
+    if (element) centerWhileExpanding(element)
   }
 
   // Mobile tap handler - toggle expand/collapse
@@ -351,7 +365,7 @@ export function ProjectFeed({ category }: { category: Project["category"] }) {
   }
 
   return (
-    <LayoutGroup>
+    <>
       <div className="min-h-screen pt-16 lg:pt-24">
         <div className="w-full">
           {visibleProjects.map((project, index) => {
@@ -375,7 +389,7 @@ export function ProjectFeed({ category }: { category: Project["category"] }) {
           <div ref={observerRef} className="h-4" />
         </div>
       </div>
-    </LayoutGroup>
+    </>
   )
 }
 
@@ -516,7 +530,7 @@ function ProjectItem({ project, uniqueId, isExpanded, onProjectClick, onMobilePr
     if (isExpanded) {
       const timer = setTimeout(() => {
         setAnimationComplete(true)
-      }, 800)
+      }, 700)
       return () => clearTimeout(timer)
     }
   }, [isExpanded])
@@ -691,15 +705,15 @@ function ProjectItem({ project, uniqueId, isExpanded, onProjectClick, onMobilePr
           opacity: isVisible ? 1 : 0, 
           y: isVisible ? 0 : 40,
           height: isExpanded ? EXPANDED_HEIGHT : COLLAPSED_HEIGHT,
-          marginTop: isExpanded ? "2rem" : "0rem",
-          marginBottom: isExpanded ? "2rem" : "3.5rem",
+          marginTop: isExpanded ? EXPANDED_MARGIN : 0,
+          marginBottom: isExpanded ? EXPANDED_MARGIN : 56,
         }}
         transition={{ 
           opacity: { duration: 0.95, ease: [0.16, 1, 0.3, 1], delay: (index % 4) * 0.08 },
           y: { duration: 0.95, ease: [0.16, 1, 0.3, 1], delay: (index % 4) * 0.08 },
-          height: { duration: 0.6, ease: easeInOutCubic },
-          marginTop: { duration: 0.6, ease: easeInOutCubic },
-          marginBottom: { duration: 0.6, ease: easeInOutCubic },
+          height: expandTransition,
+          marginTop: expandTransition,
+          marginBottom: expandTransition,
         }}
       >
         {/* Main container with 3-column layout */}
@@ -719,25 +733,17 @@ function ProjectItem({ project, uniqueId, isExpanded, onProjectClick, onMobilePr
                 paddingRight: isExpanded ? "0px" : "32px",
                 alignItems: isExpanded ? "flex-start" : "flex-end",
               }}
-              transition={{ 
-                duration: 1.0, 
-                ease: [0.25, 0.1, 0.25, 1.0]
-              }}
+              transition={expandTransition}
             >
               {/* Logo */}
               <motion.div
-                layoutId={`logo-${uniqueId}`}
                 className="mb-3 relative overflow-hidden rounded-lg shadow-sm"
                 style={{ backgroundColor: !project.logo ? project.brandColor : undefined }}
                 animate={{
                   width: isExpanded ? 48 : 44,
                   height: isExpanded ? 48 : 44,
                 }}
-                transition={{ 
-                  duration: 1.0,
-                  ease: [0.25, 0.1, 0.25, 1.0],
-                  layout: { duration: 1.0, ease: [0.25, 0.1, 0.25, 1.0] }
-                }}
+                transition={expandTransition}
               >
                 <Image
                   src={project.logo || "/placeholder.svg"}
@@ -754,33 +760,23 @@ function ProjectItem({ project, uniqueId, isExpanded, onProjectClick, onMobilePr
 
               {/* Title */}
               <motion.h2
-                layoutId={`title-${uniqueId}`}
                 className={`font-medium text-foreground mb-1 ${isExpanded ? "whitespace-nowrap text-left" : "text-right"}`}
                 style={{ width: "100%" }}
                 animate={{
                   fontSize: isExpanded ? "1.25rem" : "1.125rem",
                 }}
-                transition={{ 
-                  duration: 1.0,
-                  ease: [0.25, 0.1, 0.25, 1.0],
-                  layout: { duration: 1.0, ease: [0.25, 0.1, 0.25, 1.0] }
-                }}
+                transition={expandTransition}
               >
                 {project.title}
               </motion.h2>
 
               {/* Role/Location */}
               <motion.p
-                layoutId={`role-${uniqueId}`}
                 className="text-xs text-muted-foreground tracking-widest"
                 animate={{
                   marginBottom: isExpanded ? "2rem" : "0rem",
                 }}
-                transition={{ 
-                  duration: 1.0,
-                  ease: [0.25, 0.1, 0.25, 1.0],
-                  layout: { duration: 1.0, ease: [0.25, 0.1, 0.25, 1.0] }
-                }}
+                transition={expandTransition}
               >
                 {project.location}
               </motion.p>
@@ -791,7 +787,6 @@ function ProjectItem({ project, uniqueId, isExpanded, onProjectClick, onMobilePr
 
             {/* CENTER COLUMN - Solid brand color block */}
             <motion.div
-              layoutId={`project-card-${uniqueId}`}
               className="flex-shrink-0 overflow-hidden relative"
               // Leave room for the two 260px side columns on small laptops
               style={{ backgroundColor: project.brandColor, maxWidth: isExpanded ? "calc(100vw - 540px)" : undefined }}
@@ -799,10 +794,7 @@ function ProjectItem({ project, uniqueId, isExpanded, onProjectClick, onMobilePr
                 width: isExpanded ? 825 : 550,
                 aspectRatio: "4/3",
               }}
-              transition={{
-                layout: { duration: 0.8, ease: easeInOutCubic },
-                width: { duration: 0.8, ease: easeInOutCubic },
-              }}
+              transition={expandTransition}
             />
 
             {/* RIGHT COLUMN - Case study blurb, stats, CTA (only visible when expanded) */}

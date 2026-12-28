@@ -12,14 +12,6 @@ export const translations = {
   // About Section
   about: {
     sectionLabel: { en: "ABOUT", es: "SOBRE M\u00CD" },
-    heading: {
-      prefix: { en: "building ", es: "creando " },
-      accentOne: { en: "fintech", es: "productos fintech" },
-      middle: { en: " products ", es: " " },
-      accentTwo: { en: "people", es: "que la gente" },
-      suffix: { en: " actually ", es: " realmente " },
-      accentThree: { en: "use", es: "usa" },
-    },
   bio1: {
     en: "Originally from Galicia and now based in Barcelona, I spent my first years in the trenches of early-stage startups as a founder. I am finishing an MBA at",
     es: "Originario de Galicia y actualmente en Barcelona, pasé mis primeros años en las trincheras de startups en fase inicial, como fundador. Estoy terminando un MBA en",
@@ -98,7 +90,8 @@ export const translations = {
   projectFeed: {
     fullCaseStudy: { en: "Full Case Study", es: "Caso Completo" },
     noCaseStudy: { en: "No Full Case Study Yet", es: "Sin Caso Completo Todavía" },
-    openLink: { en: "Open", es: "Abrir" },
+    openLink: { en: "Visit Website", es: "Ver la Web" },
+    openPost: { en: "See the Launch Post", es: "Ver el Post" },
     year: { en: "YEAR", es: "A\u00D1O" },
     product: { en: "PRODUCT", es: "PRODUCTO" },
   },
@@ -147,6 +140,8 @@ export const translations = {
   // Project stat labels
   projectStatLabels: {
     "Classmates in 72 Hours": { en: "Classmates in 72 Hours", es: "Compañeros en 72 Horas" },
+    "Roles on the Map": { en: "Roles on the Map", es: "Ofertas en el Mapa" },
+    "Companies": { en: "Companies", es: "Empresas" },
     "Listings Posted": { en: "Listings Posted", es: "Anuncios Publicados" },
     "Positions Checked": { en: "Positions Checked", es: "Posiciones Revisadas" },
     "Days of Research": { en: "Days of Research", es: "D\u00edas de Investigaci\u00f3n" },

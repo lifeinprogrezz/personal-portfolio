@@ -19,6 +19,7 @@ export interface Project {
   caseStudySlug: string
   hasFullCaseStudy?: boolean
   link?: string
+  linkIsPost?: boolean
 }
 
 export const projects: Project[] = [
@@ -59,6 +60,8 @@ export const projects: Project[] = [
       { value: "0", label: "Strategies Funded" },
     ],
     caseStudySlug: "slop-or-real",
+    hasFullCaseStudy: false,
+    link: "https://slop-or-real.vercel.app",
   },
   {
     id: "gliquid",
@@ -118,7 +121,7 @@ export const projects: Project[] = [
     year: "2026",
     productType: "Music Distribution",
     description: "I built the funding case for a Spanish music distributor from scratch and got a formal offer from its Australian partner.",
-    brandColor: "#0F766E",
+    brandColor: "#000000",
     logo: "/images/distronow-logo.png",
     gallery: [],
     caseStudyBlurb: "I built the funding case for a Spanish music distributor from scratch and got a formal offer from its Australian partner.",
@@ -136,11 +139,13 @@ export const projects: Project[] = [
     year: "2026",
     productType: "AI Job Engine",
     description: "AI job engine that finds tech roles in Europe, scores them against a candidate's profile, and prepares each application. It helped me land my current job.",
-    brandColor: "#3CB4FF",
+    brandColor: "#1FD8B8",
     logo: "/images/northgoing-logo.png",
     gallery: [],
     caseStudyBlurb: "AI job engine that finds tech roles in Europe, scores them against a candidate's profile, and prepares each application. It helped me land my current job.",
     caseStudyStats: [
+      { value: "11.7K", label: "Roles on the Map" },
+      { value: "1.6K", label: "Companies" },
     ],
     caseStudySlug: "northgoing",
     hasFullCaseStudy: false,
@@ -149,7 +154,7 @@ export const projects: Project[] = [
   {
     id: "esade-electives",
     category: "project",
-    title: "Esade Electives Board",
+    title: "Electives Board",
     location: "BUILDER",
     year: "2026",
     productType: "Student Marketplace",
@@ -165,6 +170,7 @@ export const projects: Project[] = [
     caseStudySlug: "esade-electives",
     hasFullCaseStudy: false,
     link: "https://www.linkedin.com/feed/update/urn:li:activity:7462561706305712129/",
+    linkIsPost: true,
   },
   {
     id: "baile-das-piranhas",
@@ -174,7 +180,7 @@ export const projects: Project[] = [
     year: "2022",
     productType: "Music Production",
     description: "A vibrant fusion of Brazilian funk and global sounds, Baile Das Piranhas captures the energy and spirit of street parties with infectious rhythms and bold production. Featuring collaborations with artists across multiple continents, this album pushes the boundaries of contemporary Latin music.",
-    brandColor: "#E63946",
+    brandColor: "#1DBAD0",
     logo: "/images/baile-05-logo.png",
     gallery: [
       "/images/baile-das-piranhas-main.jpg",

@@ -2,6 +2,7 @@ import React from "react"
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { TAGLINE } from '@/lib/tagline'
 import './globals.css'
 
 const _geist = Geist({ subsets: ["latin"] });
@@ -19,11 +20,11 @@ export const metadata: Metadata = {
     default: 'Roberto Quintero',
     template: '%s | Roberto Quintero',
   },
-  description: 'Roberto Quintero — building fintech products people actually use.',
+  description: TAGLINE.join(' '),
   openGraph: {
     type: 'website',
     siteName: 'Roberto Quintero',
-    images: ['/og.png'],
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: TAGLINE.join(' ') }],
   },
   twitter: { card: 'summary_large_image' },
   icons: {
