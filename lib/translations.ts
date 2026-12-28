@@ -119,8 +119,8 @@ export const translations = {
       es: "Marketplace para que los estudiantes del MBA intercambien asignaturas. 50 de 160 compañeros se registraron en 72 horas.",
     },
     "slop-or-real": {
-      en: "I gave a team of AI agents one month to find an edge in DeFi. They checked 13.4 million positions, and I funded nothing. I turned the results into a free, open-source tool that tells AI agents how similar money ideas did when tested.",
-      es: "Le di a un equipo de agentes de IA un mes para encontrar una ventaja en DeFi. Revisaron 13,4 millones de posiciones y no invert\u00ed nada. Convert\u00ed los resultados en una herramienta gratuita y de c\u00f3digo abierto que dice a los agentes de IA c\u00f3mo les fue a ideas parecidas cuando se probaron.",
+      en: "Gave AI agents one month to find an edge in DeFi. They checked 13.4 million positions and found nothing worth funding. Turned the results into a free, open-source tool that stress-tests money ideas.",
+      es: "Di un mes a agentes de IA para encontrar una ventaja en DeFi. Revisaron 13,4 millones de posiciones y no encontraron nada en lo que valiera la pena invertir. Convertí los resultados en una herramienta gratuita y de código abierto que pone a prueba ideas para ganar dinero.",
     },
     gliquid: {
       en: "In a highly technical market, we bet on speed and simplicity. GLIQUID automated the most frustrating parts of trading in one clear interface and returned around 90% of its fees to users. It grew organically to 5,000 users and $375M in trading volume in six months.",

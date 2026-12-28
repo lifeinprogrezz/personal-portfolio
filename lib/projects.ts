@@ -52,7 +52,7 @@ export const projects: Project[] = [
       "/images/slop-or-real-main.png",
       "/images/slop-or-real-count.png"
     ],
-    caseStudyBlurb: "I gave a team of AI agents one month to find an edge in DeFi. They checked 13.4 million positions, and I funded nothing. I turned the results into a free, open-source tool that tells AI agents how similar money ideas did when tested.",
+    caseStudyBlurb: "Gave AI agents one month to find an edge in DeFi. They checked 13.4 million positions and found nothing worth funding. Turned the results into a free, open-source tool that stress-tests money ideas.",
     caseStudyStats: [
       { value: "13.4M", label: "Positions Checked" },
       { value: "32", label: "Days of Research" },
