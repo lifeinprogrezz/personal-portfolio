@@ -143,10 +143,11 @@ export const projects: Project[] = [
     brandColor: "#B9C4CD",
     logo: "/images/northgoing-logo.png",
     gallery: [],
-    caseStudyBlurb: "AI job engine that finds tech roles in Europe, scores them against a candidate's profile, and prepares each application. It helped me land my current job.",
+    caseStudyBlurb: "AI job engine that automates company job boards (ATS) across Europe, scores each role against a candidate's profile, and prepares the application.",
     caseStudyStats: [
+      { value: "1", label: "Job Landed (Mine)" },
+      { value: "1,100+", label: "ATS Boards Automated" },
       { value: "11.7K", label: "Roles on the Map" },
-      { value: "1.6K", label: "Companies" },
     ],
     caseStudySlug: "northgoing",
     hasFullCaseStudy: false,
@@ -163,10 +164,10 @@ export const projects: Project[] = [
     brandColor: "#224ba0",
     logo: "/images/esade-electives-logo.png",
     gallery: [],
-    caseStudyBlurb: "Marketplace for MBA students to trade courses. I tested the idea in the class WhatsApp group, built it in four days, and launched it with two messages.",
+    caseStudyBlurb: "Marketplace for MBA students to trade courses. I tested the idea in the class WhatsApp group and launched it there with two messages.",
     caseStudyStats: [
-      { value: "50/160", label: "Classmates in 72 Hours" },
-      { value: "203", label: "Listings Posted" },
+      { value: "50/160", label: "Sign-Ups in 72h" },
+      { value: "4", label: "Days to Build" },
     ],
     caseStudySlug: "esade-electives",
     hasFullCaseStudy: false,
@@ -188,11 +189,11 @@ export const projects: Project[] = [
       "/images/baile-das-piranhas-main.jpg",
       "/images/baile-das-piranhas-back.jpg"
     ],
-    caseStudyBlurb: "Produced for artists in Spain's urban scene, such as Kaydy Cain and MDA. Made 'Baile Das Piranhas', a 9-track album with Brabo Dinovo, released by the label Honey Money. Also a guest at a producer workshop in Madrid.",
+    caseStudyBlurb: "Produced for artists in Spain's urban scene, such as Kaydy Cain and MDA, played club sets, and was a guest at a producer workshop in Madrid. My biggest project is 'Baile Das Piranhas', an album with Brabo Dinovo released by the label Honey Money.",
     caseStudyStats: [
       { value: "~200k", label: "Streams (Full Catalog)" },
       { value: "12", label: "Guest Artists (Album)" },
-      { value: "2", label: "Live Shows" },
+      { value: "9", label: "Tracks (Album)" },
     ],
     caseStudySlug: "baile-das-piranhas",
   },
@@ -209,7 +210,7 @@ export const projects: Project[] = [
     gallery: [
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/cursorful-video-1769447478333%20%28online-video-cutter.com%29-sVkQU6qlpNrvLNKLcgoFjrD6ee7PAx.mp4"
     ],
-    caseStudyBlurb: "After a hack ended our previous project, we built an exchange to fix mercenary capital, the money that leaves as soon as the rewards stop. We signed 15 partners one by one before launch, and became the #1 exchange on KAVA within two weeks.",
+    caseStudyBlurb: "After a hack ended our previous project, we built an exchange to fix mercenary capital. We signed 15 partners one by one before launch, and became the #1 exchange on KAVA within two weeks.",
     caseStudyStats: [
       { value: "~$50M", label: "Peak TVL" },
       { value: "$330k", label: "Protocol Revenue" },
